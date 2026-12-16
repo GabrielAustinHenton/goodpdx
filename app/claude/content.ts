@@ -1,0 +1,49 @@
+// Contact details and prices for the /claude section. Edit here to update every page.
+export const PHONE = '541-914-0639'
+export const TEL = 'tel:+15419140639'
+export const EMAIL = 'gabriel@goodpdx.com'
+
+// Paste a Calendly or Cal.com link here to show a booking calendar on /claude/schedule,
+// e.g. 'https://calendly.com/goodpdx/consult'. You can also set NEXT_PUBLIC_BOOKING_URL in Vercel.
+// Leave both empty to show only the request form.
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || ''
+
+export type Package = {
+  name: string
+  setup: string
+  launch: string
+  monthly: string
+  fits: string
+  featured?: boolean
+  includes: string[]
+}
+
+export const PACKAGES: Package[] = [
+  {
+    name: 'Starter', setup: '$750', launch: '$375', monthly: '$150', fits: 'Solo owners and teams of 1 to 2',
+    includes: ['Free on-site consultation', 'Right Claude plan chosen and set up', 'Up to 3 apps connected', '3 workflows turned on', 'One 60-minute training', 'Monthly 30-minute check-in'],
+  },
+  {
+    name: 'Business', setup: '$1,500', launch: '$750', monthly: '$300', fits: 'Shops with 3 to 10 staff', featured: true,
+    includes: ['Free on-site consultation', 'Team plan and staff seats set up', 'Up to 6 apps connected', '6 workflows turned on', '2 custom skills for your prices, services or booking rules', 'Two training sessions and a staff cheat sheet', 'Monthly 30-minute check-in'],
+  },
+  {
+    name: 'Full Ops', setup: '$2,500', launch: '$1,250', monthly: '$500', fits: 'Busy or multi-location businesses',
+    includes: ['Free on-site consultation', 'Up to 10 apps connected', 'Every workflow that fits your business', '5 custom skills', 'On-site staff training', 'Monthly 60-minute business review'],
+  },
+]
+
+export const INDUSTRIES = [
+  { name: 'Plumbing, HVAC, electrical', does: 'Chase overdue invoices, draft quotes and follow-ups, see 30 days of cash before payroll.', apps: 'QuickBooks, Square or Stripe, Google or Microsoft 365' },
+  { name: 'Dental and health offices', does: 'Payroll planning, month-end close for your accountant, vendor contract review, new-patient promos. Business side only: patient records stay out.', apps: 'QuickBooks, Gusto, Microsoft 365' },
+  { name: 'Salons, barbers, spas', does: 'Spot slow days in your sales and get a promo plus a Canva graphic ready to post.', apps: 'Square, Canva, Google' },
+  { name: 'Restaurants, cafes, food carts', does: 'Margins by menu item, weekly specials posts, supplier invoice tracking.', apps: 'Square, QuickBooks, Canva' },
+  { name: 'Retail and online shops', does: 'Product descriptions, campaigns from sales history, customer emails.', apps: 'Shopify, Stripe or PayPal, HubSpot' },
+  { name: 'Real estate, cleaning, landscaping', does: 'Lead follow-ups, listing copy, quote templates, contract checks before signing.', apps: 'Google, HubSpot, Docusign, QuickBooks or Xero' },
+]
+
+export const ADDONS: [string, string][] = [
+  ['Extra custom skill', '$250'],
+  ['Extra app connection', '$150'],
+  ['Extra training session', '$200'],
+]

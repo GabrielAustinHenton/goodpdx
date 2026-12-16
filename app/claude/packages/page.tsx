@@ -1,0 +1,87 @@
+import { Check } from 'lucide-react'
+import { PACKAGES, ADDONS } from '../content'
+import { band, wrap, h1, h2, Btn } from '../ui'
+
+export const metadata = {
+  title: 'Packages and prices',
+  description: 'Claude for Small Business setup packages from $750 plus a monthly fee. Free on-site consultation in Portland.',
+}
+
+export default function Packages() {
+  return (
+    <>
+      <section className={band}>
+        <div className={wrap}>
+          <h1 className={h1}>Packages and prices</h1>
+          <p className="text-lg text-gray-600 max-w-[68ch]">
+            Every package starts with a free consultation at your place of business. You pay once for setup, then a monthly fee so it keeps working as your business and Claude change.
+          </p>
+          <div className="grid md:grid-cols-3 gap-5 mt-8">
+            {PACKAGES.map((p) => (
+              <article
+                key={p.name}
+                className={`rounded-2xl p-6 flex flex-col border-2 ${p.featured ? 'border-[#1d4a2f] bg-[#1d4a2f] text-white' : 'border-gray-200 bg-white'}`}
+              >
+                {p.featured && <span className="self-start text-xs font-bold uppercase tracking-wide bg-[#e8a84a] text-[#0f2a1a] rounded-full px-3 py-1 mb-3">Most popular</span>}
+                <h2 className="text-2xl font-bold">{p.name}</h2>
+                <p className={`text-sm mb-4 ${p.featured ? 'text-green-100' : 'text-gray-600'}`}>{p.fits}</p>
+                <div className="flex flex-wrap gap-x-8 gap-y-3 mb-5">
+                  <div>
+                    <span className="block text-4xl font-semibold leading-none">{p.setup}</span>
+                    <small className="text-sm">one-time setup</small>
+                    <small className={`block text-sm font-bold ${p.featured ? 'text-[#e8a84a]' : 'text-[#d47c2f]'}`}>{p.launch} for the first 50</small>
+                  </div>
+                  <div>
+                    <span className="block text-4xl font-semibold leading-none">{p.monthly}</span>
+                    <small className="text-sm">per month</small>
+                  </div>
+                </div>
+                <ul className="space-y-2 mb-6">
+                  {p.includes.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <Check size={18} aria-hidden="true" className={`mt-0.5 shrink-0 ${p.featured ? 'text-[#e8a84a]' : 'text-[#2d6a4f]'}`} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto">
+                  <Btn href={`/claude/schedule?package=${encodeURIComponent(p.name)}`} alt={!p.featured}>Talk about {p.name}</Btn>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-gray-600 max-w-[80ch]">
+            Launch offer: the first 50 clients get 50% off setup. Your Claude subscription is paid directly to Anthropic and is separate from these fees. Month to month, cancel with 30 days&apos; notice.
+          </p>
+        </div>
+      </section>
+
+      <section className={`${band} bg-[#f8f7f4]`}>
+        <div className={`${wrap} grid md:grid-cols-2 gap-12`}>
+          <div>
+            <h2 className={h2}>What the monthly fee covers</h2>
+            <ul className="list-disc pl-5 space-y-2 text-gray-700">
+              <li>Fixing broken app connections and reconnecting after password or plan changes</li>
+              <li>Turning on new workflows and connectors as Anthropic releases them</li>
+              <li>Updating your custom skills when prices, services or staff change</li>
+              <li>Call or text support with a reply within 1 business day</li>
+              <li>A monthly check-in, on site or by phone</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className={h2}>Add-ons</h2>
+            <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-3">
+              {ADDONS.map(([name, price]) => (
+                <div key={name} className="contents">
+                  <dt className="text-gray-700">{name}</dt>
+                  <dd className="font-semibold">{price}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8"><Btn href="/claude/schedule">Schedule a free consultation</Btn></div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
