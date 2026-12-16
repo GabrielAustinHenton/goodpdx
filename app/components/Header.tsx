@@ -34,25 +34,28 @@ export default function Header() {
           <span className="text-[#1d4a2f] font-bold text-lg tracking-tight">Good PDX</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <Link
+          href="/claude"
+          className="ml-4 sm:ml-6 mr-auto px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all whitespace-nowrap"
+        >
+          <span className="sm:hidden">Automate now!</span>
+          <span className="hidden sm:inline xl:hidden">Automate: Claude &amp; M365 help</span>
+          <span className="hidden xl:inline">Automate: Get help with Claude and M365 now!</span>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-0.5 mr-4">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-1.5 text-gray-600 hover:text-[#1d4a2f] hover:bg-[#e8ede6] text-sm font-medium transition-all rounded-lg"
+              className="px-2.5 py-1.5 text-gray-600 hover:text-[#1d4a2f] hover:bg-[#e8ede6] text-sm font-medium transition-all rounded-lg"
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/claude"
-            className="ml-2 px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all"
-          >
-            Business Automation
-          </Link>
         </nav>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           {isSignedIn ? (
             <>
               <Link href="/account" className="text-sm text-gray-600 hover:text-[#1d4a2f] font-medium px-3 py-1.5 transition-colors">
@@ -72,14 +75,8 @@ export default function Header() {
           )}
         </div>
 
-        <Link
-          href="/claude"
-          className="md:hidden ml-auto mr-3 px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a]"
-        >
-          Automation
-        </Link>
         <button
-          className="md:hidden text-gray-600 p-1"
+          className="lg:hidden text-gray-600 p-1"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -93,13 +90,13 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-5 py-4 flex flex-col gap-2">
+        <div className="lg:hidden bg-white border-t border-gray-100 px-5 py-4 flex flex-col gap-2">
           <Link
             href="/claude"
             onClick={() => setMenuOpen(false)}
             className="font-semibold py-1 text-[#a85a1a]"
           >
-            Business Automation
+            Automate: Get help with Claude and M365 now!
           </Link>
           {navLinks.map((link) => (
             <Link
