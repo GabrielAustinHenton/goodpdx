@@ -14,6 +14,8 @@ const FIELDS: [string, string][] = [
   ['email', 'Email'],
   ['address', 'Address'],
   ['type', 'Type of business'],
+  ['size', 'Employees'],
+  ['suite', 'Office suite'],
   ['package', 'Package interest'],
   ['where', 'Meet'],
   ['times', 'Best times'],
@@ -45,7 +47,7 @@ export async function POST(request: Request) {
 
   const message = (typeof form.get('message') === 'string' ? (form.get('message') as string) : '').trim().slice(0, 4000)
   const lines = FIELDS.map(([key, labelText]) => `${labelText}: ${field(form, key)}`)
-  const text = `New consultation request from GoodPDX.com/claude\n\n${lines.join('\n')}\n\nWhat they'd hand off first:\n${message}\n`
+  const text = `New consultation request from GoodPDX.com/claude\n\n${lines.join('\n')}\n\nWhat they'd automate first:\n${message}\n`
 
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {

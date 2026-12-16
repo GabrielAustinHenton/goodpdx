@@ -1,25 +1,74 @@
 import Image from 'next/image'
+import { Bot, Workflow, Mail, Cloud, MapPin, ShieldCheck, FileCheck2, CalendarCheck, Handshake } from 'lucide-react'
 import { PHONE, TEL, INDUSTRIES } from './content'
 import { band, wrap, h1, h2, Btn, Pin } from './ui'
 
 export const metadata = {
-  title: { absolute: 'Claude setup for Portland small businesses · Good PDX' },
+  title: { absolute: 'Business automation with Claude, Microsoft 365 and Power Automate · Good PDX' },
+  description: `Good PDX automates the busywork for Portland businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure. Free on-site consultation. Call ${PHONE}.`,
 }
 
+const tools = [
+  {
+    icon: Bot,
+    name: 'Claude for Small Business',
+    pitch: 'An AI assistant wired into QuickBooks, Square, Stripe, Shopify, HubSpot and your inbox. It drafts invoices, follow-ups, reports and posts, and waits for your OK before anything goes out.',
+  },
+  {
+    icon: Workflow,
+    name: 'Power Automate',
+    pitch: 'The flows that move work between people and apps on their own: approvals in Teams, form submissions into SharePoint, invoices routed to the right person, alerts when something is late.',
+  },
+  {
+    icon: Mail,
+    name: 'Microsoft 365',
+    pitch: 'Outlook, Teams, SharePoint and OneDrive set up the way your business actually works: shared mailboxes, clean folder permissions, licenses that match your staff, and security turned on.',
+  },
+  {
+    icon: Cloud,
+    name: 'Azure',
+    pitch: 'When a flow needs more muscle: Entra ID sign-in and user management, Logic Apps and Functions for heavier integrations, and connections to the line-of-business software you already run.',
+  },
+]
+
+const examples = [
+  ['New customer intake', 'A web form lands in your CRM or a SharePoint list, the customer gets a welcome email, and the right person is pinged in Teams.'],
+  ['Invoice chasing', 'Overdue invoices in QuickBooks get a polite reminder drafted by Claude. You approve it with one click.'],
+  ['Approvals', 'Purchase requests, time off and quotes go to the right manager in Teams or Outlook, with a record of who approved what.'],
+  ['New hire setup', 'One form creates the account, assigns the Microsoft 365 license, adds them to Teams and shares the right folders.'],
+  ['Monday reports', 'Sales, cash and job status summarized and in your inbox before you open the shop.'],
+  ['Quotes and documents', 'Contracts, quotes and proposals drafted from your templates and prices, ready to review and send.'],
+]
+
+const sizes = [
+  ['1 to 10 people', 'The owner does the books at night. I take the repeat work off your plate so evenings are yours again.'],
+  ['10 to 50 people', 'Handoffs start slipping. I connect your apps and build approvals so nothing waits in someone’s inbox.'],
+  ['50 to 300 people', 'Departments run on spreadsheets and email chains. I standardize Microsoft 365 and automate across teams, with Azure where it’s needed.'],
+]
+
+const why = [
+  { icon: MapPin, title: 'Local and in person', text: 'I come to your business, sit with your team, and see how the work really gets done before I build anything.' },
+  { icon: FileCheck2, title: 'You own everything', text: 'Flows, skills and settings live in your own Microsoft 365 and Claude accounts, documented in plain English.' },
+  { icon: ShieldCheck, title: 'You stay in control', text: 'Anything that sends, posts or pays waits for a person to approve it. Access matches what each person already has.' },
+  { icon: CalendarCheck, title: 'Month to month', text: 'No long contract. Cancel with 30 days’ notice and keep everything that was built.' },
+]
+
 const steps = [
-  ['Free visit', 'I come to your business and learn which tasks eat your evenings.'],
-  ['Connect your apps', 'I set up the right Claude plan and link the tools you already pay for.'],
-  ['Turn on workflows', 'Invoice chasing, cash forecasts, weekly posts: only what fits you.'],
-  ['Train your team', 'Hands-on training on site, plus a one-page cheat sheet.'],
-  ['Keep it running', 'Every month I fix connections, add new features and adjust as you grow.'],
+  ['Free visit', 'I come to your business and find the tasks that eat your team’s hours.'],
+  ['Automation plan', 'Within 24 hours you get a written plan: what to automate first, what it costs, and what it saves.'],
+  ['Build and connect', 'I set up Claude, Microsoft 365, Power Automate and Azure pieces, and link the apps you already pay for.'],
+  ['Train your team', 'Hands-on training on site, plus a one-page cheat sheet for every automation.'],
+  ['Keep it running', 'Every month I fix what breaks, tune what’s slow and add the next automation.'],
 ]
 
 const faqs: [string, React.ReactNode][] = [
+  ['Do you work with businesses my size?', 'Yes. I work with businesses from 1 to 300 employees, from a solo contractor to a multi-location company. The packages scale with your headcount.'],
+  ['We already use Microsoft 365. Do we need Claude too?', 'Not always. Many of the biggest wins are Power Automate flows inside the Microsoft 365 you already pay for. I’ll recommend Claude only where it does something your current tools can’t.'],
+  ['Do you do IT support, like fixing laptops and printers?', 'My focus is automation. If you need more than about an hour a month of desktop support, I’ll connect you with a trusted managed IT provider (MSP) and work alongside them, so you get the right help at the right price.'],
   ['Will the AI send emails or pay bills without me?', 'No. Claude drafts the work and you approve before anything sends, posts or pays. It can only see what your own accounts can already see.'],
   ['Do I need to be good with computers?', 'No. I do the setup and train you and your staff in plain language. If something breaks, you call me.'],
-  ['What does Claude itself cost?', <>You pay Anthropic directly for your Claude plan. For one person that&apos;s usually Pro at $20 a month; for a team, the Team plan is priced per person per month. I&apos;ll recommend the right one. <a href="https://claude.com/pricing" className="underline">See current prices</a>.</>],
-  ['Is my business data used to train the AI?', 'On the Team and Enterprise plans, Anthropic doesn’t use your data for training by default.'],
-  ['Can I cancel the monthly plan?', 'Yes, month to month with 30 days’ notice. Your Claude account and data stay yours.'],
+  ['What does the software itself cost?', <>You pay Anthropic and Microsoft directly for your Claude and Microsoft 365 plans, and I&apos;ll recommend the right ones. Many Power Automate flows are included with Microsoft 365 business plans. <a href="https://claude.com/pricing" className="underline">See Claude prices</a>.</>],
+  ['Is my business data used to train the AI?', 'On Claude’s Team and Enterprise plans, Anthropic doesn’t use your data for training by default.'],
   ['Where do you work?', 'Portland and the surrounding area. I come to you for the first consultation and for on-site training.'],
 ]
 
@@ -29,13 +78,13 @@ export default function ClaudeHome() {
       <section className={band}>
         <div className={`${wrap} grid md:grid-cols-[1fr_1.15fr] gap-10 items-center`}>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#2d6a4f] mb-3">Claude for Small Business setup · Portland</p>
-            <h1 className={h1}>Portland small businesses: let Claude handle the paperwork.</h1>
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#2d6a4f] mb-3">Business automation · Portland · 1 to 300 employees</p>
+            <h1 className={h1}>Stop paying people to do work a computer should do.</h1>
             <p className="text-lg text-gray-600 mb-7 max-w-[60ch]">
-              I set up Claude for Small Business for local shops, offices and trades. I connect it to the apps you already use, turn on the workflows you need, train your team, and keep it running every month.
+              I automate the repetitive work in Portland businesses with Claude, Microsoft 365, Power Automate and Azure. Invoices, approvals, intake, reports and handoffs run on their own, and your team gets its hours back.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Btn href="/claude/schedule">Schedule a free consultation</Btn>
+              <Btn href="/claude/schedule">Get a free automation visit</Btn>
               <Btn href={TEL} alt>Call {PHONE}</Btn>
             </div>
             <p className="mt-5 text-sm text-gray-600">I&apos;ll come to your place of business for the first consultation, anywhere in the Portland area.</p>
@@ -51,13 +100,64 @@ export default function ClaudeHome() {
         </div>
       </section>
 
+      <section className="border-y border-gray-200 bg-[#f8f7f4] px-5 py-6">
+        <dl className={`${wrap} grid grid-cols-2 md:grid-cols-4 gap-6 text-center`}>
+          {[
+            ['1 to 300', 'employees'],
+            ['4 platforms', 'Claude · M365 · Power Automate · Azure'],
+            ['Free', 'on-site consultation'],
+            ['50% off', 'setup for the first 50 clients'],
+          ].map(([big, small]) => (
+            <div key={big}>
+              <dt className="text-2xl md:text-3xl font-bold text-[#1d4a2f]">{big}</dt>
+              <dd className="text-sm text-gray-600">{small}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className={band} id="what">
+        <div className={wrap}>
+          <h2 className={h2}>One person who knows all the pieces.</h2>
+          <p className="text-lg text-gray-600 max-w-[68ch] mb-8">
+            Most businesses already pay for tools that could do more. I connect them and make them work together, so your team stops copying, pasting and chasing.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {tools.map(({ icon: Icon, name, pitch }) => (
+              <div key={name} className="rounded-2xl border border-gray-200 p-6 flex gap-4">
+                <span className="w-11 h-11 shrink-0 rounded-xl bg-[#e8ede6] text-[#1d4a2f] flex items-center justify-center"><Icon size={22} aria-hidden="true" /></span>
+                <div>
+                  <h3 className="font-bold text-lg mb-1">{name}</h3>
+                  <p className="text-gray-600">{pitch}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${band} bg-[#f8f7f4]`} id="examples">
+        <div className={wrap}>
+          <h2 className={h2}>What gets automated</h2>
+          <p className="text-gray-700 max-w-[68ch] mb-8">A few of the jobs I take off people&apos;s desks. Your visit turns up the ones that matter most for you.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {examples.map(([title, text]) => (
+              <div key={title} className="rounded-2xl bg-white border border-gray-200 p-6">
+                <h3 className="font-bold text-lg mb-2">{title}</h3>
+                <p className="text-gray-600">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className={`${band} bg-[#1d4a2f] text-white`}>
         <div className={`${wrap} flex flex-col sm:flex-row gap-6 items-start`}>
           <Pin />
           <div>
             <h2 className={h2}>I come to you.</h2>
             <p className="text-lg text-green-50/90 mb-6 max-w-[68ch]">
-              Your first consultation happens at your shop, office or job site, at no cost. I&apos;ll see how your day actually runs, show you Claude working on a task like yours, and tell you honestly what it can and can&apos;t take off your plate. Prefer a call or video? That works too.
+              Your first consultation happens at your shop, office or job site, at no cost. I&apos;ll watch how work moves through your business, show you an automation running on a task like yours, and tell you honestly what&apos;s worth automating and what isn&apos;t. Prefer a call or video? That works too.
             </p>
             <div className="flex flex-wrap gap-3">
               <Btn href="/claude/schedule">Pick a time</Btn>
@@ -67,12 +167,24 @@ export default function ClaudeHome() {
         </div>
       </section>
 
+      <section className={band} id="size">
+        <div className={wrap}>
+          <h2 className={h2}>Built for businesses from 1 to 300 people.</h2>
+          <div className="grid md:grid-cols-3 gap-7 mt-8">
+            {sizes.map(([title, text]) => (
+              <div key={title} className="border-t-2 border-[#1d4a2f] pt-4">
+                <h3 className="font-bold text-xl text-[#d47c2f] mb-2">{title}</h3>
+                <p className="text-gray-700">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8"><Btn href="/claude/packages">See packages and prices</Btn></div>
+        </div>
+      </section>
+
       <section className={`${band} bg-[#f8f7f4]`} id="how">
         <div className={wrap}>
-          <h2 className={h2}>One setup fee, then a monthly fee to keep it running.</h2>
-          <p className="text-gray-700 max-w-[68ch]">
-            Claude for Small Business is Anthropic&apos;s add-on that connects Claude to tools like QuickBooks, Square, Stripe, Shopify, Google Workspace, Microsoft 365, HubSpot and Canva. It comes with ready-made workflows for invoices, payroll planning, month-end close, marketing and more. Nothing sends, posts or pays until you approve it.
-          </p>
+          <h2 className={h2}>How it works</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-7 mt-8">
             {steps.map(([title, text], i) => (
               <li key={title} className="border-t-2 border-[#1d4a2f] pt-4">
@@ -82,7 +194,33 @@ export default function ClaudeHome() {
               </li>
             ))}
           </ol>
-          <div className="mt-8"><Btn href="/claude/packages">See packages and prices</Btn></div>
+        </div>
+      </section>
+
+      <section className={band} id="why">
+        <div className={wrap}>
+          <h2 className={h2}>Why businesses work with me</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            {why.map(({ icon: Icon, title, text }) => (
+              <div key={title}>
+                <Icon size={26} aria-hidden="true" className="text-[#d47c2f] mb-3" />
+                <h3 className="font-bold text-lg mb-1">{title}</h3>
+                <p className="text-gray-600">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${band} bg-[#e8ede6]`} id="msp">
+        <div className={`${wrap} flex flex-col sm:flex-row gap-6 items-start`}>
+          <span className="w-14 h-14 shrink-0 rounded-2xl bg-white text-[#1d4a2f] flex items-center justify-center"><Handshake size={28} aria-hidden="true" /></span>
+          <div>
+            <h2 className={h2}>Automation first. Desktop support goes to a pro.</h2>
+            <p className="text-lg text-gray-700 max-w-[72ch]">
+              I build automations; I don&apos;t fix printers. If your business needs more than about an hour a month of hands-on desktop support, like laptops, Wi-Fi or help desk tickets, I&apos;ll connect you with a trusted managed IT provider (MSP) and work alongside them. You get the right help at the right price, and your automations keep running.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -105,7 +243,7 @@ export default function ClaudeHome() {
         <div className={`${wrap} max-w-3xl`}>
           <h2 className={h2}>Common questions</h2>
           {faqs.map(([q, a]) => (
-            <details key={q} className="border-t border-gray-300 py-4 group">
+            <details key={q} className="border-t border-gray-300 py-4">
               <summary className="font-semibold cursor-pointer">{q}</summary>
               <p className="mt-2 text-gray-700">{a}</p>
             </details>

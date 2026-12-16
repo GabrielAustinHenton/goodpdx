@@ -3,10 +3,11 @@ import { band, wrap, h1, Btn, Pin } from '../ui'
 
 export const metadata = {
   title: 'Schedule a time',
-  description: `Book a free on-site consultation with Good PDX for Claude for Small Business setup, or call ${PHONE}.`,
+  description: `Book a free on-site automation consultation with Good PDX for Claude, Microsoft 365 and Power Automate, or call ${PHONE}.`,
 }
 
-const BUSINESS_TYPES = ['Plumbing, HVAC or trades', 'Dental or health office', 'Salon, barber or spa', 'Restaurant or cafe', 'Retail or online shop', 'Real estate', 'Other']
+const BUSINESS_TYPES = ['Plumbing, HVAC or trades', 'Construction or manufacturing', 'Professional services (legal, accounting, insurance)', 'Dental or health office', 'Salon, barber or spa', 'Restaurant or cafe', 'Retail or online shop', 'Real estate', 'Nonprofit', 'Other']
+const TEAM_SIZES = ['1 to 10', '11 to 50', '51 to 150', '151 to 300', 'More than 300']
 const PACKAGE_OPTIONS = ['Not sure yet', ...PACKAGES.map((p) => p.name)]
 
 const input = 'w-full min-h-12 rounded-xl border-2 border-gray-300 bg-white px-3 py-2.5 text-base focus:border-[#1d4a2f] focus:outline-none'
@@ -38,7 +39,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
           <h2 className="font-bold text-lg mb-2">What happens at the visit</h2>
           <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
             <li>I watch how your day runs and where the paperwork piles up</li>
-            <li>I show you Claude working on a task like yours</li>
+            <li>I show you an automation running on a task like yours</li>
             <li>You get a written recommendation and price within 24 hours</li>
             <li>No pressure and no obligation</li>
           </ul>
@@ -75,8 +76,23 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               <label className={label}>Type of business
                 <select name="type" className={input}>{BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
               </label>
+              <label className={label}>Number of employees
+                <select name="size" className={input}>{TEAM_SIZES.map((t) => <option key={t}>{t}</option>)}</select>
+              </label>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
               <label className={label}>Package interest
                 <select name="package" defaultValue={pkg} className={input}>{PACKAGE_OPTIONS.map((t) => <option key={t}>{t}</option>)}</select>
+              </label>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <label className={label}>Microsoft 365 or Google?
+                <select name="suite" className={input}>
+                  <option>Microsoft 365</option>
+                  <option>Google Workspace</option>
+                  <option>Both</option>
+                  <option>Neither / not sure</option>
+                </select>
               </label>
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -89,8 +105,8 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               </label>
               <label className={label}>Best days and times<input name="times" placeholder="e.g. weekday mornings" maxLength={200} className={input} /></label>
             </div>
-            <label className={label}>What would you hand off first?
-              <textarea name="message" rows={4} maxLength={4000} placeholder="Invoices, social posts, payroll planning..." className={`${input} min-h-28`} />
+            <label className={label}>What would you automate first?
+              <textarea name="message" rows={4} maxLength={4000} placeholder="Invoices, approvals, new hire setup, weekly reports..." className={`${input} min-h-28`} />
             </label>
             <div>
               <button type="submit" className="inline-flex items-center justify-center min-h-12 px-6 rounded-xl font-semibold bg-[#d47c2f] text-white hover:bg-[#b9661f] cursor-pointer">

@@ -4,7 +4,7 @@ import { band, wrap, h1, h2, Btn } from '../ui'
 
 export const metadata = {
   title: 'Packages and prices',
-  description: 'Claude for Small Business setup packages from $750 plus a monthly fee. Free on-site consultation in Portland.',
+  description: 'Automation packages with Claude, Microsoft 365, Power Automate and Azure for businesses with 1 to 300 employees. Setup from $750 plus a monthly fee. Free on-site consultation in Portland.',
 }
 
 export default function Packages() {
@@ -14,7 +14,7 @@ export default function Packages() {
         <div className={wrap}>
           <h1 className={h1}>Packages and prices</h1>
           <p className="text-lg text-gray-600 max-w-[68ch]">
-            Every package starts with a free consultation at your place of business. You pay once for setup, then a monthly fee so it keeps working as your business and Claude change.
+            Packages for businesses from 1 to 300 employees. Every one starts with a free consultation at your place of business. You pay once to build your automations, then a monthly fee so they keep working as your business, Claude and Microsoft 365 change.
           </p>
           <div className="grid md:grid-cols-3 gap-5 mt-8">
             {PACKAGES.map((p) => (
@@ -51,7 +51,7 @@ export default function Packages() {
             ))}
           </div>
           <p className="mt-6 text-sm text-gray-600 max-w-[80ch]">
-            Launch offer: the first 50 clients get 50% off setup. Your Claude subscription is paid directly to Anthropic and is separate from these fees. Month to month, cancel with 30 days&apos; notice.
+            Launch offer: the first 50 clients get 50% off setup. Over 300 people, or a bigger project in mind? Ask for a custom quote. Claude and Microsoft 365 subscriptions are paid directly to Anthropic and Microsoft and are separate from these fees. Month to month, cancel with 30 days&apos; notice.
           </p>
         </div>
       </section>
@@ -62,11 +62,15 @@ export default function Packages() {
             <h2 className={h2}>What the monthly fee covers</h2>
             <ul className="list-disc pl-5 space-y-2 text-gray-700">
               <li>Fixing broken app connections and reconnecting after password or plan changes</li>
-              <li>Turning on new workflows and connectors as Anthropic releases them</li>
+              <li>Fixing and tuning Power Automate flows when apps or people change</li>
+              <li>Turning on new Claude workflows, connectors and Microsoft features as they ship</li>
               <li>Updating your custom skills when prices, services or staff change</li>
               <li>Call or text support with a reply within 1 business day</li>
               <li>A monthly check-in, on site or by phone</li>
             </ul>
+            <p className="mt-5 text-sm text-gray-600 max-w-[60ch]">
+              The monthly fee covers automation, not help desk. If you need more than about an hour a month of desktop support (laptops, printers, Wi-Fi), I&apos;ll connect you with a trusted managed IT provider (MSP) and work alongside them.
+            </p>
           </div>
           <div>
             <h2 className={h2}>Add-ons</h2>
