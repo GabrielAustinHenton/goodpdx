@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useUser, UserButton } from '@clerk/nextjs'
+import { Sparkles, ArrowRight } from 'lucide-react'
 
 const navLinks = [
   { label: 'Food', href: '/goodfood' },
@@ -36,10 +37,9 @@ export default function Header() {
 
         <Link
           href="/claude"
-          className="ml-4 sm:ml-6 mr-auto px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all whitespace-nowrap"
+          className="hidden sm:inline-block ml-6 mr-auto px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all whitespace-nowrap"
         >
-          <span className="sm:hidden">Automate now!</span>
-          <span className="hidden sm:inline xl:hidden">Automate: Claude &amp; M365 help</span>
+          <span className="xl:hidden">Automate: Claude &amp; M365 help</span>
           <span className="hidden xl:inline">Automate: Get help with Claude and M365 now!</span>
         </Link>
 
@@ -88,6 +88,16 @@ export default function Header() {
           </svg>
         </button>
       </div>
+
+      {/* Phones: full-width automation banner under the header row */}
+      <Link
+        href="/claude"
+        className="sm:hidden flex items-center justify-center gap-2 bg-gradient-to-r from-[#d47c2f] to-[#e8a84a] text-white px-4 py-2.5 text-[13px] min-[380px]:text-sm font-semibold text-center shadow-inner"
+      >
+        <Sparkles size={16} aria-hidden="true" className="shrink-0" />
+        <span>Automate: Get help with Claude and M365 now!</span>
+        <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
+      </Link>
 
       {menuOpen && (
         <div className="lg:hidden bg-white border-t border-gray-100 px-5 py-4 flex flex-col gap-2">
