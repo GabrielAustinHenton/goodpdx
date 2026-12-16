@@ -44,6 +44,12 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/claude"
+            className="ml-2 px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all"
+          >
+            Business Automation
+          </Link>
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
@@ -66,6 +72,12 @@ export default function Header() {
           )}
         </div>
 
+        <Link
+          href="/claude"
+          className="md:hidden ml-auto mr-3 px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a]"
+        >
+          Automation
+        </Link>
         <button
           className="md:hidden text-gray-600 p-1"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -82,6 +94,13 @@ export default function Header() {
 
       {menuOpen && (
         <div className="md:hidden bg-white border-t border-gray-100 px-5 py-4 flex flex-col gap-2">
+          <Link
+            href="/claude"
+            onClick={() => setMenuOpen(false)}
+            className="font-semibold py-1 text-[#a85a1a]"
+          >
+            Business Automation
+          </Link>
           {navLinks.map((link) => (
             <Link
               key={link.href}

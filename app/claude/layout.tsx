@@ -6,10 +6,10 @@ import NavLinks from './NavLinks'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Claude setup for Portland small businesses · Good PDX',
-    template: '%s · Good PDX Claude setup',
+    default: 'Business automation for Portland · Good PDX',
+    template: '%s · Good PDX automation',
   },
-  description: `Good PDX sets up Claude for Small Business for Portland shops, offices and trades. Free on-site consultation. Call ${PHONE}.`,
+  description: `Good PDX automates the busywork for Portland businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure. Free on-site consultation. Call ${PHONE}.`,
 }
 
 export default function ClaudeLayout({ children }: { children: React.ReactNode }) {
@@ -17,7 +17,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
     <div className="bg-white text-[#0f2a1a]">
       <nav aria-label="Claude setup" className="border-b border-gray-200 bg-[#e8ede6]">
         <div className="max-w-6xl mx-auto px-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2.5 text-sm">
-          <Link href="/claude" className="font-bold text-[#1d4a2f]">Claude setup for local businesses</Link>
+          <Link href="/claude" className="font-bold text-[#1d4a2f]">Automation for local businesses</Link>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <NavLinks />
             <a href={TEL} className="py-2 font-bold text-[#1d4a2f] inline-flex items-center gap-1.5">
@@ -30,12 +30,12 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
       <div className="border-t border-gray-200 bg-[#f8f7f4] pb-20 md:pb-0">
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">
           <p>
-            <b className="text-[#1d4a2f]">Good PDX</b> · Claude for Small Business setup in the Portland area<br />
+            <b className="text-[#1d4a2f]">Good PDX</b> · Automation with Claude, Microsoft 365, Power Automate and Azure for Portland businesses<br />
             Call or text <a href={TEL} className="underline">{PHONE}</a> · <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a> · <Link href="/claude/schedule" className="underline">Schedule a time</Link>
           </p>
           <p className="md:text-right">
-            Independent consultant. Not affiliated with or endorsed by Anthropic.<br />
-            Claude is a product of Anthropic.
+            Independent consultant. Not affiliated with or endorsed by Anthropic or Microsoft.<br />
+            Claude is a product of Anthropic. Microsoft 365, Power Automate and Azure are trademarks of Microsoft.
           </p>
         </div>
       </div>
