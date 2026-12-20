@@ -20,14 +20,14 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
           <Link href="/claude" className="font-bold text-[#1d4a2f]">Automation for local businesses</Link>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <NavLinks />
-            <a href={TEL} className="py-2 font-bold text-[#1d4a2f] inline-flex items-center gap-1.5">
+            <a href={TEL} className="hidden md:inline-flex py-2 font-bold text-[#1d4a2f] items-center gap-1.5">
               <Phone size={15} aria-hidden="true" /> Call {PHONE}
             </a>
           </div>
         </div>
       </nav>
       {children}
-      <div className="border-t border-gray-200 bg-[#f8f7f4] pb-20 md:pb-0">
+      <div className="border-t border-gray-200 bg-[#f8f7f4]">
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">
           <p>
             <b className="text-[#1d4a2f]">Good PDX</b> · Automation with Claude, Microsoft 365, Power Automate and Azure for Portland businesses<br />
@@ -39,12 +39,12 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
           </p>
         </div>
       </div>
-      {/* Always-visible call button on phones */}
+      {/* Always-visible call button on phones, floating top right under the header */}
       <a
         href={TEL}
-        className="md:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#d47c2f] text-white font-semibold px-5 py-3.5 shadow-lg"
+        className="md:hidden fixed top-[11.75rem] sm:top-[8.25rem] right-4 z-40 motion-safe:animate-call-pulse inline-flex items-center gap-2 rounded-full border border-black bg-[#d47c2f] text-white text-sm font-semibold px-4 py-2.5 shadow-lg"
       >
-        <Phone size={18} aria-hidden="true" /> Call {PHONE}
+        <Phone size={16} aria-hidden="true" /> Call {PHONE}
       </a>
     </div>
   )

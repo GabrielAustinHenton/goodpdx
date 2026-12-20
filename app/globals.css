@@ -12,6 +12,8 @@
   --color-amber-light: #e8a84a;
   --color-stone: #f8f7f4;
   --color-mist: #e8ede6;
+
+  --animate-call-pulse: call-pulse 2.4s ease-in-out infinite;
 }
 
 html {
@@ -41,4 +43,10 @@ body {
 
 .animate-big-bounce-slow {
   animation: big-bounce 8s infinite;
+}
+
+/* Gentle pulse for the floating call button on /claude */
+@keyframes call-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15), 0 0 0 0 rgb(212 124 47 / 0.55); }
+  50% { transform: scale(1.04); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15), 0 0 0 10px rgb(212 124 47 / 0); }
 }
