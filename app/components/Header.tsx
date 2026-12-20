@@ -35,9 +35,19 @@ export default function Header() {
           <span className="text-[#1d4a2f] font-bold text-lg tracking-tight">Good PDX</span>
         </Link>
 
+        {/* Landscape phones and tablets: banner-style link beside the logo */}
         <Link
           href="/claude"
-          className="hidden sm:inline-block ml-6 mr-auto px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all whitespace-nowrap"
+          className="hidden sm:flex lg:hidden ml-6 mr-auto items-center gap-2 rounded-lg bg-gradient-to-r from-[#d47c2f] to-[#e8a84a] text-white px-3.5 py-2 text-sm font-semibold shadow-sm whitespace-nowrap"
+        >
+          <Sparkles size={16} aria-hidden="true" className="shrink-0" />
+          <span>Automate: Get help with Claude and M365 now!</span>
+          <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
+        </Link>
+
+        <Link
+          href="/claude"
+          className="hidden lg:inline-block ml-6 mr-auto px-3 py-1.5 text-sm font-semibold rounded-lg bg-[#fbeadb] text-[#a85a1a] hover:bg-[#d47c2f] hover:text-white transition-all whitespace-nowrap"
         >
           <span className="xl:hidden">Automate: Claude &amp; M365 help</span>
           <span className="hidden xl:inline">Automate: Get help with Claude and M365 now!</span>
