@@ -42,7 +42,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
       {/* Always-visible call button on phones */}
       <a
         href={TEL}
-        className="md:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#d47c2f] text-white font-semibold px-5 py-3.5 shadow-lg"
+        className="md:hidden fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-black bg-[#d47c2f] text-white font-semibold px-5 py-3.5 shadow-lg"
       >
         <Phone size={18} aria-hidden="true" /> Call {PHONE}
       </a>
