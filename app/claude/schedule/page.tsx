@@ -1,10 +1,12 @@
 import { PHONE, TEL, EMAIL, BOOKING_URL, PACKAGES } from '../content'
+import { pageMeta } from '../seo'
 import { band, wrap, h1, Btn, Pin } from '../ui'
 
-export const metadata = {
-  title: 'Schedule a time',
-  description: `Book a free on-site automation consultation with Good PDX for Claude, Microsoft 365 and Power Automate, or call ${PHONE}.`,
-}
+export const metadata = pageMeta({
+  path: '/claude/schedule',
+  title: 'Book a Free AI & Automation Visit in Portland',
+  description: `Book a free 30 to 45 minute visit at your Portland-area business to see what AI and automation can take off your plate. Or call ${PHONE}.`,
+})
 
 const BUSINESS_TYPES = ['Plumbing, HVAC or trades', 'Construction or manufacturing', 'Professional services (legal, accounting, insurance)', 'Dental or health office', 'Salon, barber or spa', 'Restaurant or cafe', 'Retail or online shop', 'Real estate', 'Nonprofit', 'Other']
 const TEAM_SIZES = ['1 to 10', '11 to 50', '51 to 150', '151 to 300', 'More than 300']

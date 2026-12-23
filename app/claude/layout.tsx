@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Phone } from 'lucide-react'
 import { PHONE, TEL, EMAIL } from './content'
+import { SERVICES } from './services'
 import NavLinks from './NavLinks'
 
 export const metadata: Metadata = {
@@ -28,6 +29,13 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
       </nav>
       {children}
       <div className="border-t border-gray-200 bg-[#f8f7f4]">
+        <nav aria-label="Services" className="max-w-6xl mx-auto px-5 pt-8 text-sm">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[#1d4a2f]">
+            {SERVICES.map((s) => (
+              <li key={s.slug}><Link href={`/claude/${s.slug}`} className="underline">{s.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">
           <p>
             <b className="text-[#1d4a2f]">Good PDX</b> · Automation with Claude, Microsoft 365, Power Automate and Azure for Portland businesses<br />
