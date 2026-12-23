@@ -23,6 +23,7 @@ A running record of features, content, and fixes shipped to goodpdx.com.
 - Four `/claude` service pages (AI help, business automation, Power Automate and Microsoft 365, Claude setup), written in `app/claude/services.ts` and added to the sitemap automatically
 - `/claude` search setup: Portland titles and descriptions, canonical links, share image, and local business structured data
 - Header: "Automate: Get help with Claude and M365 now!" link beside the logo, and a full-width amber banner on phones
+- Rose logo in the header and footer (`app/components/Logo.tsx`), and as the browser and Apple touch icons in place of the default Vercel triangle
 
 ---
 

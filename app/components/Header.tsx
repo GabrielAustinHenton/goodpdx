@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useUser, UserButton } from '@clerk/nextjs'
 import { Sparkles, ArrowRight } from 'lucide-react'
+import Logo from './Logo'
 
 const navLinks = [
   { label: 'Food', href: '/goodfood' },
@@ -29,9 +30,7 @@ export default function Header() {
           onClick={(e) => { if (pathname === '/') { e.preventDefault(); window.location.href = '/' } }}
           className="flex items-center gap-2.5"
         >
-          <div className="w-7 h-7 bg-[#1d4a2f] rounded-lg flex items-center justify-center">
-            <span className="text-white text-xs font-bold">G</span>
-          </div>
+          <Logo className="w-9 h-9 text-[#d47c2f]" />
           <span className="text-[#1d4a2f] font-bold text-lg tracking-tight">Good PDX</span>
         </Link>
 
