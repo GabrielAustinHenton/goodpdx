@@ -5,7 +5,15 @@ import { SERVICES } from './services'
 export const SITE = 'https://www.goodpdx.com'
 const BUSINESS_ID = `${SITE}/claude#business`
 
-export const AREAS = ['Portland', 'Beaverton', 'Hillsboro', 'Tigard', 'Lake Oswego', 'Milwaukie', 'Gresham']
+export const AREAS = ['Portland', 'Vancouver', 'Beaverton', 'Hillsboro', 'Tigard', 'Lake Oswego', 'West Linn', 'Oregon City', 'Milwaukie', 'Gresham']
+
+// Every area is in Oregon except these.
+const AREA_STATE: Record<string, string> = { Vancouver: 'Washington' }
+
+// Areas after Portland, as shown in page text, e.g. "Vancouver, WA, Beaverton ... and Gresham".
+const label = (name: string) => (AREA_STATE[name] ? `${name}, WA` : name)
+const others = AREAS.slice(1).map(label)
+export const AREA_TEXT = `${others.slice(0, -1).join(', ')} and ${others.at(-1)}`
 
 // Title, description, canonical link and share card for one page. Next.js replaces
 // openGraph whole instead of merging it, so every page needs the full set.
@@ -49,7 +57,7 @@ export const businessData = {
   email: EMAIL,
   priceRange: 'Setup from $750, monthly from $150',
   address: { '@type': 'PostalAddress', addressLocality: 'Portland', addressRegion: 'OR', addressCountry: 'US' },
-  areaServed: AREAS.map((name) => ({ '@type': 'City', name: `${name}, Oregon` })),
+  areaServed: AREAS.map((name) => ({ '@type': 'City', name: `${name}, ${AREA_STATE[name] ?? 'Oregon'}` })),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',

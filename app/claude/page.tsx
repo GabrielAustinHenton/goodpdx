@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Bot, Workflow, Mail, Cloud, MapPin, ShieldCheck, FileCheck2, CalendarCheck, Handshake } from 'lucide-react'
 import { PHONE, TEL, INDUSTRIES } from './content'
 import { SERVICES } from './services'
-import { AREAS, JsonLd, businessData, pageMeta } from './seo'
+import { AREA_TEXT, JsonLd, businessData, pageMeta } from './seo'
 import { band, wrap, h1, h2, Btn, Pin } from './ui'
 
 export const metadata = pageMeta({
@@ -73,7 +73,7 @@ const faqs: [string, React.ReactNode][] = [
   ['Do I need to be good with computers?', 'No. I do the setup and train you and your staff in plain language. If something breaks, you call me.'],
   ['What does the software itself cost?', <>You pay Anthropic and Microsoft directly for your Claude and Microsoft 365 plans, and I&apos;ll recommend the right ones. Many Power Automate flows are included with Microsoft 365 business plans. <a href="https://claude.com/pricing" className="underline">See Claude prices</a>.</>],
   ['Is my business data used to train the AI?', 'On Claude’s Team and Enterprise plans, Anthropic doesn’t use your data for training by default.'],
-  ['Where do you work?', `Portland and the surrounding area, including ${AREAS.slice(1, -1).join(', ')} and ${AREAS.at(-1)}. I come to you for the first consultation and for on-site training.`],
+  ['Where do you work?', `Portland and the surrounding area, including ${AREA_TEXT}. I come to you for the first consultation and for on-site training.`],
 ]
 
 export default function ClaudeHome() {

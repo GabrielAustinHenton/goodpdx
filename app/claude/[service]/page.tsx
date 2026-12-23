@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PHONE, TEL } from '../content'
 import { SERVICES } from '../services'
-import { AREAS, JsonLd, pageMeta, serviceData } from '../seo'
+import { AREA_TEXT, JsonLd, pageMeta, serviceData } from '../seo'
 import { band, wrap, h1, h2, Btn, Pin } from '../ui'
 
 type Props = { params: Promise<{ service: string }> }
@@ -86,7 +86,7 @@ export default async function ServicePage({ params }: Props) {
           <div>
             <h2 className={h2}>I come to you, anywhere in the Portland area.</h2>
             <p className="text-lg text-green-50/90 mb-6 max-w-[68ch]">
-              That includes {AREAS.slice(1, -1).join(', ')} and {AREAS.at(-1)}. The first visit takes 30 to 45 minutes and is free. You get a written recommendation and price within 24 hours. A phone or video call works too.
+              That includes {AREA_TEXT}. The first visit takes 30 minutes and is free. You get a written recommendation and price within 24 hours. A phone or video call works too.
             </p>
             <div className="flex flex-wrap gap-3">
               <Btn href="/claude/schedule">Pick a time</Btn>

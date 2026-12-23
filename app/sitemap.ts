@@ -61,6 +61,7 @@ const PATHS = [
   '/neighborhoods/woodstock',
   '/parks',
   '/portlanders',
+  '/privacy',
   '/swim',
   '/transportation',
 ]

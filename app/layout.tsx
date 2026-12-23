@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -29,7 +30,7 @@ export default function RootLayout({
         <footer className="bg-[#0f2a1a] text-green-100 py-14 mt-8">
           <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-start gap-10 md:gap-0">
             {/* Link columns — top on mobile, left on desktop */}
-            <div className="flex gap-20 order-first md:order-none">
+            <div className="flex flex-wrap gap-x-16 gap-y-8 md:gap-x-20 order-first md:order-none">
               <div>
                 <p className="font-semibold text-white mb-4 text-sm">Explore</p>
                 <ul className="space-y-2.5 text-sm text-green-400">
@@ -56,6 +57,14 @@ export default function RootLayout({
                   <li><a href="/sign-in" className="hover:text-white transition-colors">Sign In</a></li>
                 </ul>
               </div>
+              <div>
+                <p className="font-semibold text-white mb-4 text-sm">For Businesses</p>
+                <ul className="space-y-2.5 text-sm text-green-400">
+                  <li><Link href="/claude" className="hover:text-white transition-colors">Business Automation</Link></li>
+                  <li><Link href="/claude/packages" className="hover:text-white transition-colors">Packages &amp; Prices</Link></li>
+                  <li><Link href="/claude/schedule" className="hover:text-white transition-colors">Free Consultation</Link></li>
+                </ul>
+              </div>
             </div>
             {/* Good PDX box — bottom on mobile, right on desktop */}
             <div className="shrink-0 md:ml-auto">
@@ -72,7 +81,7 @@ export default function RootLayout({
           </div>
           <div className="max-w-6xl mx-auto px-5 mt-12 pt-8 border-t border-[#1d4a2f] flex flex-col md:flex-row items-start md:items-center justify-between gap-2 text-xs text-green-600">
             <span>© {new Date().getFullYear()} Good PDX LLC · Portland, Oregon</span>
-            <span>An Oregon Benefit Company</span>
+            <span className="flex gap-4"><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link><span>An Oregon Benefit Company</span></span>
           </div>
         </footer>
       </body>
