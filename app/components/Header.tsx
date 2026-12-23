@@ -131,7 +131,7 @@ export default function Header() {
           <hr className="border-gray-100 my-1" />
           {isSignedIn ? (
             <>
-              <Link href="/account" className="text-gray-700 font-medium py-1">My Account</Link>
+              <Link href="/account" onClick={() => setMenuOpen(false)} className="text-gray-700 font-medium py-1">My Account</Link>
               <div className="flex items-center gap-2 py-1">
                 <UserButton />
                 <span className="text-sm text-gray-500">Account settings</span>
@@ -139,8 +139,8 @@ export default function Header() {
             </>
           ) : (
             <>
-              <Link href="/sign-in" className="text-gray-700 font-medium py-1">Sign in</Link>
-              <Link href="/sign-up" className="bg-[#1d4a2f] text-white px-4 py-2.5 rounded-xl text-center font-semibold text-sm">
+              <Link href="/sign-in" onClick={() => setMenuOpen(false)} className="text-gray-700 font-medium py-1">Sign in</Link>
+              <Link href="/sign-up" onClick={() => setMenuOpen(false)} className="bg-[#1d4a2f] text-white px-4 py-2.5 rounded-xl text-center font-semibold text-sm">
                 Join Good PDX
               </Link>
             </>
