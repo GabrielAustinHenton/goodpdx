@@ -24,7 +24,7 @@ export default function Packages() {
                 key={p.name}
                 className={`rounded-2xl p-6 flex flex-col border-2 ${p.featured ? 'border-[#1d4a2f] bg-[#1d4a2f] text-white' : 'border-gray-200 bg-white'}`}
               >
-                {p.featured && <span className="self-start text-xs font-bold uppercase tracking-wide bg-[#e8a84a] text-[#0f2a1a] rounded-full px-3 py-1 mb-3">Most popular</span>}
+                {p.featured && <span className="self-start text-xs font-bold uppercase tracking-wide bg-[#e8a84a] text-[#0f2a1a] rounded-full px-3 py-1 mb-3">Best for growing teams</span>}
                 <h2 className="text-2xl font-bold">{p.name}</h2>
                 <p className={`text-sm mb-4 ${p.featured ? 'text-green-100' : 'text-gray-600'}`}>{p.fits}</p>
                 <div className="flex flex-wrap gap-x-8 gap-y-3 mb-5">

@@ -39,7 +39,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">
           <p>
             <b className="text-[#1d4a2f]">Good PDX</b> · Automation with Claude, Microsoft 365, Power Automate and Azure for Portland businesses<br />
-            Call or text <a href={TEL} className="underline">{PHONE}</a> · <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a> · <Link href="/claude/schedule" className="underline">Schedule a time</Link>
+            Call or text <a href={TEL} className="underline">{PHONE}</a> · <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a> · <Link href="/claude/schedule" className="underline">Schedule a time</Link> · <Link href="/privacy" className="underline">Privacy</Link>
           </p>
           <p className="md:text-right">
             Independent consultant. Not affiliated with or endorsed by Anthropic or Microsoft.<br />
