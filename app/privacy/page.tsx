@@ -26,6 +26,10 @@ export default function PrivacyPage() {
             email, business address or neighborhood, business type, number of employees, and anything you write in the form.
           </li>
           <li>
+            <b>Bookings.</b> When you book a consultation through our calendar, Calendly collects your name, email, the time you
+            picked, and the location or phone number you give for the visit.
+          </li>
+          <li>
             <b>Accounts.</b> If you create a Good PDX account, we store your name, email address and sign-in details so you can sign in.
           </li>
           <li>
@@ -52,6 +56,7 @@ export default function PrivacyPage() {
           <li><b>Vercel</b> hosts the website.</li>
           <li><b>Clerk</b> handles account sign-up and sign-in.</li>
           <li><b>Resend</b> delivers visit-request emails to us.</li>
+          <li><b>Calendly</b> runs our booking calendar.</li>
           <li><b>Supabase</b> stores site content.</li>
           <li><b>Google</b> provides business listings shown in our directory.</li>
         </ul>

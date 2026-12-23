@@ -1,11 +1,11 @@
-import { PHONE, TEL, EMAIL, BOOKING_URL, PACKAGES } from '../content'
+import { PHONE, TEL, EMAIL, BOOKING_URL, BOOKING_HOURS, PACKAGES } from '../content'
 import { pageMeta } from '../seo'
 import { band, wrap, h1, Btn, Pin } from '../ui'
 
 export const metadata = pageMeta({
   path: '/claude/schedule',
   title: 'Book a Free AI & Automation Visit in Portland',
-  description: `Book a free 30 to 45 minute visit at your Portland-area business to see what AI and automation can take off your plate. Or call ${PHONE}.`,
+  description: `Book a free 30-minute visit at your Portland-area business to see what AI and automation can take off your plate. Or call ${PHONE}.`,
 })
 
 const BUSINESS_TYPES = ['Plumbing, HVAC or trades', 'Construction or manufacturing', 'Professional services (legal, accounting, insurance)', 'Dental or health office', 'Salon, barber or spa', 'Restaurant or cafe', 'Retail or online shop', 'Real estate', 'Nonprofit', 'Other']
@@ -26,7 +26,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
         <div>
           <h1 className={h1}>Schedule a time with me</h1>
           <p className="text-lg text-gray-600 mb-6">
-            Your first consultation is free and I&apos;ll come to your place of business anywhere in the Portland area. It takes 30 to 45 minutes.
+            Your first consultation is free and I&apos;ll come to your place of business anywhere in the Portland area. It takes 30 minutes.
           </p>
           <div className="flex gap-5 items-start rounded-2xl bg-[#e8ede6] p-6 mb-8">
             <Pin />
@@ -50,8 +50,16 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
         <div>
           {BOOKING_URL && (
             <>
-              <iframe src={BOOKING_URL} title="Pick a time" className="w-full min-h-[720px] rounded-2xl border border-gray-200 bg-white" />
-              <p className="text-sm text-gray-600 mt-4 mb-6">Can&apos;t find a time that works? Send a request below.</p>
+              <h2 className="text-2xl font-bold mb-1">Pick a time</h2>
+              <p className="text-gray-600 mb-4">Open times are {BOOKING_HOURS}, Pacific Time. Choose in person or by phone when you book.</p>
+              <iframe
+                src={`${BOOKING_URL}?hide_gdpr_banner=1&primary_color=1d4a2f`}
+                title="Pick a time for your free consultation"
+                className="w-full h-[760px] rounded-2xl border border-gray-200 bg-white"
+              />
+              <p className="text-sm text-gray-600 mt-4 mb-6">
+                Can&apos;t find a time that works? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline">Open the calendar in a new tab</a>, send a request below, or call {PHONE}.
+              </p>
             </>
           )}
           <form method="POST" action="/claude/request" className="grid gap-4 rounded-2xl border border-gray-200 p-6 bg-[#f8f7f4]">

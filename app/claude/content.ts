@@ -3,10 +3,12 @@ export const PHONE = '541-914-0639'
 export const TEL = 'tel:+15419140639'
 export const EMAIL = 'gabriel@goodpdx.com'
 
-// Paste a Calendly or Cal.com link here to show a booking calendar on /claude/schedule,
-// e.g. 'https://calendly.com/goodpdx/consult'. You can also set NEXT_PUBLIC_BOOKING_URL in Vercel.
-// Leave both empty to show only the request form.
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || ''
+// Booking calendar shown on /claude/schedule. NEXT_PUBLIC_BOOKING_URL in Vercel overrides it.
+// Set it to an empty string to show only the request form.
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? 'https://calendly.com/gabriel-goodpdx/consultation'
+
+// Keep in step with the Calendly event's availability (Pacific Time).
+export const BOOKING_HOURS = 'Monday to Thursday, 6 to 9 PM, and Sundays, 9 AM to 5 PM'
 
 export type Package = {
   name: string
