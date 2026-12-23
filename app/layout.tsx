@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { ClerkProvider } from '@clerk/nextjs'
 import Header from "./components/Header";
+import Logo from "./components/Logo";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -60,9 +61,7 @@ export default function RootLayout({
             <div className="shrink-0 md:ml-auto">
               <div className="border border-white/20 rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-7 h-7 bg-[#2d6a4f] rounded-lg flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">G</span>
-                  </div>
+                  <Logo className="w-9 h-9 text-[#e8a84a]" cutout="#0f2a1a" />
                   <span className="font-bold text-white">Good PDX</span>
                 </div>
                 <p className="text-sm text-green-400 leading-relaxed max-w-xs">
