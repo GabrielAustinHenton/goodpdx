@@ -1,12 +1,16 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Bot, Workflow, Mail, Cloud, MapPin, ShieldCheck, FileCheck2, CalendarCheck, Handshake } from 'lucide-react'
 import { PHONE, TEL, INDUSTRIES } from './content'
+import { SERVICES } from './services'
+import { AREAS, JsonLd, businessData, pageMeta } from './seo'
 import { band, wrap, h1, h2, Btn, Pin } from './ui'
 
-export const metadata = {
-  title: { absolute: 'Business automation with Claude, Microsoft 365 and Power Automate · Good PDX' },
-  description: `Good PDX automates the busywork for Portland businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure. Free on-site consultation. Call ${PHONE}.`,
-}
+export const metadata = pageMeta({
+  path: '/claude',
+  title: 'AI Help & Business Automation in Portland, OR',
+  description: `Local AI help and business automation for Portland companies with 1 to 300 employees, using Claude and Microsoft 365. Free on-site visit. Call ${PHONE}.`,
+})
 
 const tools = [
   {
@@ -69,16 +73,17 @@ const faqs: [string, React.ReactNode][] = [
   ['Do I need to be good with computers?', 'No. I do the setup and train you and your staff in plain language. If something breaks, you call me.'],
   ['What does the software itself cost?', <>You pay Anthropic and Microsoft directly for your Claude and Microsoft 365 plans, and I&apos;ll recommend the right ones. Many Power Automate flows are included with Microsoft 365 business plans. <a href="https://claude.com/pricing" className="underline">See Claude prices</a>.</>],
   ['Is my business data used to train the AI?', 'On Claude’s Team and Enterprise plans, Anthropic doesn’t use your data for training by default.'],
-  ['Where do you work?', 'Portland and the surrounding area. I come to you for the first consultation and for on-site training.'],
+  ['Where do you work?', `Portland and the surrounding area, including ${AREAS.slice(1, -1).join(', ')} and ${AREAS.at(-1)}. I come to you for the first consultation and for on-site training.`],
 ]
 
 export default function ClaudeHome() {
   return (
     <>
+      <JsonLd data={businessData} />
       <section className={band}>
         <div className={`${wrap} grid md:grid-cols-[1fr_1.15fr] gap-10 items-center`}>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[#2d6a4f] mb-3">Business automation · Portland · 1 to 300 employees</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-[#2d6a4f] mb-3">AI help and business automation in Portland, Oregon</p>
             <h1 className={h1}>Stop paying people to do work a computer should do.</h1>
             <p className="text-lg text-gray-600 mb-7 max-w-[60ch]">
               I automate the repetitive work in Portland businesses with Claude, Microsoft 365, Power Automate and Azure. Invoices, approvals, intake, reports and handoffs run on their own, and your team gets its hours back.
@@ -133,6 +138,22 @@ export default function ClaudeHome() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className={`${band} bg-[#e8ede6]`} id="services">
+        <div className={wrap}>
+          <h2 className={h2}>What do you need help with?</h2>
+          <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-8">
+            {SERVICES.map((s) => (
+              <li key={s.slug} className="border-t-2 border-[#1d4a2f] pt-4">
+                <h3 className="font-bold text-lg mb-1">
+                  <Link href={`/claude/${s.slug}`} className="text-[#1d4a2f] underline">{s.name}</Link>
+                </h3>
+                <p className="text-gray-700">{s.card}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

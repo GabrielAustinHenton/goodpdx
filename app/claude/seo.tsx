@@ -1,0 +1,84 @@
+import type { Metadata } from 'next'
+import { EMAIL } from './content'
+import { SERVICES } from './services'
+
+export const SITE = 'https://www.goodpdx.com'
+const BUSINESS_ID = `${SITE}/claude#business`
+
+export const AREAS = ['Portland', 'Beaverton', 'Hillsboro', 'Tigard', 'Lake Oswego', 'Milwaukie', 'Gresham']
+
+// Title, description, canonical link and share card for one page. Next.js replaces
+// openGraph whole instead of merging it, so every page needs the full set.
+export function pageMeta({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+  const url = `${SITE}${path}`
+  const fullTitle = `${title} | Good PDX`
+  const image = {
+    url: `${SITE}/claude/share.png`,
+    width: 1200,
+    height: 630,
+    alt: 'Good PDX: AI help and business automation in Portland, Oregon',
+  }
+  return {
+    title: { absolute: fullTitle },
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: 'website', siteName: 'Good PDX', locale: 'en_US', url, title: fullTitle, description, images: [image] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [image] },
+  }
+}
+
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c') }}
+    />
+  )
+}
+
+// No street address: clients are visited at their own business. Do not add ratings or
+// reviews here unless they are real and shown on the page.
+export const businessData = {
+  '@type': 'ProfessionalService',
+  '@id': BUSINESS_ID,
+  name: 'Good PDX',
+  description: 'AI help and business automation for Portland-area businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure.',
+  url: `${SITE}/claude`,
+  image: `${SITE}/claude/share.png`,
+  telephone: '+1-541-914-0639',
+  email: EMAIL,
+  priceRange: 'Setup from $750, monthly from $150',
+  address: { '@type': 'PostalAddress', addressLocality: 'Portland', addressRegion: 'OR', addressCountry: 'US' },
+  areaServed: AREAS.map((name) => ({ '@type': 'City', name: `${name}, Oregon` })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/claude/${s.slug}` },
+    })),
+  },
+}
+
+export function serviceData(service: { slug: string; name: string; description: string }) {
+  const url = `${SITE}/claude/${service.slug}`
+  return {
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.name,
+        description: service.description,
+        url,
+        provider: { '@type': 'ProfessionalService', '@id': BUSINESS_ID, name: 'Good PDX', url: `${SITE}/claude` },
+        areaServed: businessData.areaServed,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Automation for local businesses', item: `${SITE}/claude` },
+          { '@type': 'ListItem', position: 2, name: service.name, item: url },
+        ],
+      },
+    ],
+  }
+}

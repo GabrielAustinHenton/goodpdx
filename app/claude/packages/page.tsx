@@ -1,11 +1,13 @@
 import { Check } from 'lucide-react'
 import { PACKAGES, ADDONS } from '../content'
+import { pageMeta } from '../seo'
 import { band, wrap, h1, h2, Btn } from '../ui'
 
-export const metadata = {
-  title: 'Packages and prices',
-  description: 'Automation packages with Claude, Microsoft 365, Power Automate and Azure for businesses with 1 to 300 employees. Setup from $750 plus a monthly fee. Free on-site consultation in Portland.',
-}
+export const metadata = pageMeta({
+  path: '/claude/packages',
+  title: 'AI & Automation Prices for Portland Businesses',
+  description: 'What AI and automation setup costs: packages from $750 setup and $150 a month for Portland businesses with 1 to 300 employees. See what each one includes.',
+})
 
 export default function Packages() {
   return (
