@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { BOOK_HREF } from './content'
 
 const links = [
   { href: '/claude', label: 'Overview' },
   { href: '/claude/packages', label: 'Packages' },
-  { href: '/claude/schedule', label: 'Schedule a time' },
+  { href: BOOK_HREF, label: 'Schedule a time' },
 ]
 
 export default function NavLinks() {

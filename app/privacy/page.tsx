@@ -4,7 +4,7 @@ export const metadata = {
   alternates: { canonical: 'https://www.goodpdx.com/privacy' },
 }
 
-const UPDATED = 'December 23, 2026'
+const UPDATED = 'December 26, 2026'
 const EMAIL = 'gabriel@goodpdx.com'
 
 export default function PrivacyPage() {
@@ -22,12 +22,16 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li>
-            <b>Visit requests.</b> When you use the &quot;Request a visit&quot; form, we collect your name, business name, phone number,
+            <b>Consultation requests.</b> When you use the &quot;Request a consultation&quot; form, we collect your name, business name, phone number,
             email, business address or neighborhood, business type, number of employees, and anything you write in the form.
           </li>
           <li>
+            <b>Paperwork quiz.</b> When you finish the quiz, we collect your first name, email, answers and score. We email you a
+            copy of your score and may follow up about your answers. You can tell us to stop at any time.
+          </li>
+          <li>
             <b>Bookings.</b> When you book a consultation through our calendar, Calendly collects your name, email, the time you
-            picked, and the location or phone number you give for the visit.
+            picked, and the location or phone number you give for the meeting.
           </li>
           <li>
             <b>Accounts.</b> If you create a Good PDX account, we store your name, email address and sign-in details so you can sign in.
@@ -55,7 +59,7 @@ export default function PrivacyPage() {
         <ul>
           <li><b>Vercel</b> hosts the website.</li>
           <li><b>Clerk</b> handles account sign-up and sign-in.</li>
-          <li><b>Resend</b> delivers visit-request emails to us.</li>
+          <li><b>Resend</b> delivers consultation requests and quiz results to us, and emails you your quiz score.</li>
           <li><b>Calendly</b> runs our booking calendar.</li>
           <li><b>Supabase</b> stores site content.</li>
           <li><b>Google</b> provides business listings shown in our directory.</li>
@@ -71,7 +75,7 @@ export default function PrivacyPage() {
 
         <h2>How long we keep it</h2>
         <p>
-          We keep visit requests and messages for as long as needed to follow up and serve you, and client records as long as tax and
+          We keep consultation requests and messages for as long as needed to follow up and serve you, and client records as long as tax and
           business rules require. You can ask us to delete your information at any time.
         </p>
 

@@ -1,4 +1,4 @@
-// Receives the "Request a visit" form on /claude/schedule and emails it to Gabriel.
+// Receives the "Request a consultation" form on /claude/schedule and emails it to Gabriel.
 //
 // Email is sent with Resend (https://resend.com). Set these in Vercel > Settings > Environment Variables:
 //   RESEND_API_KEY      required, from resend.com/api-keys
