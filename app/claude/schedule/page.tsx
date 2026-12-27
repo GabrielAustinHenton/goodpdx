@@ -28,16 +28,6 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
           <p className="text-lg text-gray-600 mb-6">
             Your first consultation is free and takes 30 minutes. We can meet online, or I can come to your place of business if you&apos;re in Oregon.
           </p>
-          <div className="flex gap-5 items-start rounded-2xl bg-[#e8ede6] p-6 mb-8">
-            <Pin />
-            <div>
-              <h2 className="font-bold text-lg mb-1">Rather talk now?</h2>
-              <p className="text-gray-700 mb-4">
-                Call or text <a href={TEL} className="font-bold underline">{PHONE}</a>. If I&apos;m with a client, leave a message and I&apos;ll call back the same day. Or email <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.
-              </p>
-              <Btn href={TEL} alt>Call {PHONE}</Btn>
-            </div>
-          </div>
           <h2 className="font-bold text-lg mb-2">What happens when we meet</h2>
           <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
             <li>We look at how your day runs and where the paperwork piles up</li>
@@ -62,6 +52,16 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               </p>
             </>
           )}
+          <div className="flex gap-5 items-start rounded-2xl bg-[#e8ede6] p-6 mb-8">
+            <Pin />
+            <div>
+              <h2 className="font-bold text-lg mb-1">Rather talk now?</h2>
+              <p className="text-gray-700 mb-4">
+                Call or text <a href={TEL} className="font-bold underline">{PHONE}</a>. If I&apos;m with a client, leave a message and I&apos;ll call back the same day. Or email <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.
+              </p>
+              <Btn href={TEL} alt>Call {PHONE}</Btn>
+            </div>
+          </div>
           <form id="request" method="POST" action="/claude/request" className="scroll-mt-40 md:scroll-mt-24 grid gap-4 rounded-2xl border border-gray-200 p-6 bg-[#f8f7f4]">
             <h2 className="text-2xl font-bold">Request a consultation</h2>
             {failed && (
