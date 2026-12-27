@@ -18,6 +18,7 @@ export const IN_PERSON_TEXT = `${others.slice(0, -1).join(', ')} and ${others.at
 // Title, description, canonical link and share card for one page. Next.js replaces
 // openGraph whole instead of merging it, so every page needs the full set.
 // Facebook keeps its copy of a share picture by file name, so give a changed picture a new name.
+// Leave old pictures (share.png) in public/claude, or posts that already use them can lose their preview.
 const SHARE_IMAGE = `${SITE}/claude/shop-closed.png`
 
 export function pageMeta({ path, title, description }: { path: string; title: string; description: string }): Metadata {
