@@ -62,7 +62,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               </p>
             </>
           )}
-          <form method="POST" action="/claude/request" className="grid gap-4 rounded-2xl border border-gray-200 p-6 bg-[#f8f7f4]">
+          <form id="request" method="POST" action="/claude/request" className="scroll-mt-40 md:scroll-mt-24 grid gap-4 rounded-2xl border border-gray-200 p-6 bg-[#f8f7f4]">
             <h2 className="text-2xl font-bold">Request a consultation</h2>
             {failed && (
               <p role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-800 p-3">

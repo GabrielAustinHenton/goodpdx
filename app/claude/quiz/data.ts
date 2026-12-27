@@ -103,6 +103,8 @@ export const INVITE = {
   title: 'Want to see what this would look like in your business?',
   text: 'Book a free 30-minute consultation. We can meet online, or I can come to you if you’re in Oregon. We’ll go through your answers and pick one job to start with.',
   button: 'Pick a time',
+  backup: 'Rather not use the calendar?',
+  backupLink: 'Send me a message instead',
 }
 
 export const DISCLAIMER = 'This score is a quick guide based on your answers, not a formal assessment. Good PDX is independent and not affiliated with Anthropic.'

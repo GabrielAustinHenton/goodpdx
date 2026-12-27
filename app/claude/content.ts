@@ -10,6 +10,9 @@ export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? 'https://calen
 // Where every "book a time" button and link goes: straight to the booking calendar.
 export const BOOK_HREF = BOOKING_URL || '/claude/schedule'
 
+// The contact form, for people who would rather not use the calendar.
+export const FORM_HREF = '/claude/schedule#request'
+
 // Keep in step with the Calendly event's availability (Pacific Time).
 export const BOOKING_HOURS = 'Monday to Thursday, 6 to 9 PM, and Sundays, 9 AM to 5 PM'
 

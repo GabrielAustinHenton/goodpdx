@@ -4,7 +4,7 @@
 //   QUIZ_MAILING_ADDRESS  postal address for the footer of the score email. US law (CAN-SPAM) requires
 //                         one on marketing email, so until this is set the copy leaves out the invitation
 //                         to book. Keep the address in Vercel only: it must not be in this repo or on a page.
-import { BOOKING_URL, EMAIL } from '../../content'
+import { BOOKING_URL, EMAIL, FORM_HREF } from '../../content'
 import { SITE } from '../../seo'
 import { QUESTIONS, INVITE, DISCLAIMER, getResult, isComplete } from '../data'
 
@@ -53,7 +53,7 @@ function scoreEmail(name: string, r: ReturnType<typeof getResult>) {
     `${r.title}\n${r.text}`,
     `Start here: ${r.taskName}\n${r.taskText}`,
     r.note,
-    address && `${INVITE.title}\n${INVITE.text}\n${INVITE.button}: ${link}`,
+    address && `${INVITE.title}\n${INVITE.text}\n${INVITE.button}: ${link}\n${INVITE.backup} ${INVITE.backupLink}: ${SITE}${FORM_HREF}`,
     'Gabriel\nGood PDX',
     DISCLAIMER,
     address ? `${optOut}\nGood PDX LLC, ${address}` : optOut,
@@ -67,7 +67,7 @@ ${p(`Your paperwork score is <b>${r.score} out of 100</b>. A higher score means 
 ${p(`<b>${r.title}</b><br>${r.text}`)}
 ${p(`<b>Start here: ${r.taskName}</b><br>${r.taskText}`)}
 ${r.note ? p(r.note) : ''}
-${address ? p(`<b>${INVITE.title}</b><br>${INVITE.text}`) + p(`<a href="${link}" style="display:inline-block;padding:12px 24px;border-radius:12px;background:#1d4a2f;color:#ffffff;font-weight:bold;text-decoration:none">${INVITE.button}</a>`) : ''}
+${address ? p(`<b>${INVITE.title}</b><br>${INVITE.text}`) + p(`<a href="${link}" style="display:inline-block;padding:12px 24px;border-radius:12px;background:#1d4a2f;color:#ffffff;font-weight:bold;text-decoration:none">${INVITE.button}</a>`) + p(`${INVITE.backup} <a href="${SITE}${FORM_HREF}" style="color:#1d4a2f">${INVITE.backupLink}</a>.`) : ''}
 ${p('Gabriel<br>Good PDX')}
 ${p(DISCLAIMER, small)}
 ${p(optOut + (address ? `<br>Good PDX LLC, ${escapeHtml(address)}` : ''), small)}

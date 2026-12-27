@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
-import { BOOK_HREF } from '../content'
+import { BOOK_HREF, FORM_HREF } from '../content'
 import { h1, h2, Btn } from '../ui'
 import { QUESTIONS, INVITE, DISCLAIMER, getResult } from './data'
 
@@ -106,6 +106,7 @@ export default function Quiz() {
           <h3 className="font-bold text-xl mb-2">{INVITE.title}</h3>
           <p className="text-gray-700 mb-5">{INVITE.text}</p>
           <Btn href={BOOK_HREF}>{INVITE.button}</Btn>
+          <p className="mt-4 text-gray-700">{INVITE.backup} <Link href={FORM_HREF} className="underline">{INVITE.backupLink}</Link>.</p>
         </div>
 
         <p role="status" className="text-sm text-gray-600 mb-2">
