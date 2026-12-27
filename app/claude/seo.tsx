@@ -17,14 +17,18 @@ export const IN_PERSON_TEXT = `${others.slice(0, -1).join(', ')} and ${others.at
 
 // Title, description, canonical link and share card for one page. Next.js replaces
 // openGraph whole instead of merging it, so every page needs the full set.
-export function pageMeta({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+// Share pictures are 1200x630 files in public/claude. Facebook keeps its copy of a picture by file
+// name, so give a changed picture a new name.
+const SHARE = { file: 'share-2.png', alt: 'Good PDX: AI help and business automation in Portland, Oregon' }
+
+export function pageMeta({ path, title, description, share = SHARE }: { path: string; title: string; description: string; share?: typeof SHARE }): Metadata {
   const url = `${SITE}${path}`
   const fullTitle = `${title} | Good PDX`
   const image = {
-    url: `${SITE}/claude/share.png`,
+    url: `${SITE}/claude/${share.file}`,
     width: 1200,
     height: 630,
-    alt: 'Good PDX: AI help and business automation in Portland, Oregon',
+    alt: share.alt,
   }
   return {
     title: { absolute: fullTitle },
@@ -52,7 +56,7 @@ export const businessData = {
   name: 'Good PDX',
   description: 'AI help and business automation for Portland-area businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure.',
   url: `${SITE}/claude`,
-  image: `${SITE}/claude/share.png`,
+  image: `${SITE}/claude/${SHARE.file}`,
   telephone: '+1-541-914-0639',
   email: EMAIL,
   priceRange: 'Setup from $750, monthly from $150',
