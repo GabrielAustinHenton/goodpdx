@@ -7,6 +7,9 @@ export const EMAIL = 'gabriel@goodpdx.com'
 // Set it to an empty string to show only the request form.
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? 'https://calendly.com/gabriel-goodpdx/consultation'
 
+// Where every "book a time" button and link goes: straight to the booking calendar.
+export const BOOK_HREF = BOOKING_URL || '/claude/schedule'
+
 // Keep in step with the Calendly event's availability (Pacific Time).
 export const BOOKING_HOURS = 'Monday to Thursday, 6 to 9 PM, and Sundays, 9 AM to 5 PM'
 
@@ -23,15 +26,15 @@ export type Package = {
 export const PACKAGES: Package[] = [
   {
     name: 'Starter', setup: '$750', launch: '$375', monthly: '$150', fits: 'Owner-run businesses, 1 to 10 people',
-    includes: ['Free on-site consultation', 'Right Claude plan chosen and set up', 'Up to 3 apps connected', '3 automations built (Claude workflows or Power Automate flows)', 'One 60-minute training', 'Monthly 30-minute check-in'],
+    includes: ['Free consultation, online or in person in Oregon', 'Right Claude plan chosen and set up', 'Up to 3 apps connected', '3 automations built (Claude workflows or Power Automate flows)', 'One 60-minute training', 'Monthly 30-minute check-in'],
   },
   {
     name: 'Business', setup: '$1,500', launch: '$750', monthly: '$300', fits: 'Growing teams, 10 to 50 people', featured: true,
-    includes: ['Free on-site consultation', 'Claude Team plan and staff seats set up', 'Microsoft 365 or Google Workspace tune-up', 'Up to 6 apps connected', '6 automations built across Claude and Power Automate', '2 custom skills for your prices, services or rules', 'Two training sessions and a staff cheat sheet', 'Monthly 30-minute check-in'],
+    includes: ['Free consultation, online or in person in Oregon', 'Claude Team plan and staff seats set up', 'Microsoft 365 or Google Workspace tune-up', 'Up to 6 apps connected', '6 automations built across Claude and Power Automate', '2 custom skills for your prices, services or rules', 'Two training sessions and a staff cheat sheet', 'Monthly 30-minute check-in'],
   },
   {
     name: 'Full Ops', setup: '$2,500', launch: '$1,250', monthly: '$500', fits: 'Established companies, 50 to 300 people',
-    includes: ['Free on-site consultation', 'Up to 10 apps connected', 'Every automation that fits your business', 'Azure integrations where needed (Entra ID, Logic Apps, Functions)', '5 custom skills', 'Department-by-department staff training', 'Monthly 60-minute business review'],
+    includes: ['Free consultation, online or in person in Oregon', 'Up to 10 apps connected', 'Every automation that fits your business', 'Azure integrations where needed (Entra ID, Logic Apps, Functions)', '5 custom skills', 'Department-by-department staff training', 'Monthly 60-minute business review'],
   },
 ]
 

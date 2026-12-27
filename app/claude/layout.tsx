@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Phone } from 'lucide-react'
-import { PHONE, TEL, EMAIL } from './content'
+import { BOOK_HREF, PHONE, TEL, EMAIL } from './content'
 import { SERVICES } from './services'
+import CallButton from './CallButton'
 import NavLinks from './NavLinks'
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     default: 'Business automation for Portland · Good PDX',
     template: '%s · Good PDX automation',
   },
-  description: `Good PDX automates the busywork for Portland businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure. Free on-site consultation. Call ${PHONE}.`,
+  description: `Good PDX automates the busywork for Portland businesses with 1 to 300 employees, using Claude, Microsoft 365, Power Automate and Azure. Free consultation, online or in person in Oregon. Call ${PHONE}.`,
 }
 
 export default function ClaudeLayout({ children }: { children: React.ReactNode }) {
@@ -39,7 +40,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">
           <p>
             <b className="text-[#1d4a2f]">Good PDX</b> · Automation with Claude, Microsoft 365, Power Automate and Azure for Portland businesses<br />
-            Call or text <a href={TEL} className="underline">{PHONE}</a> · <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a> · <Link href="/claude/schedule" className="underline">Schedule a time</Link> · <Link href="/privacy" className="underline">Privacy</Link>
+            Call or text <a href={TEL} className="underline">{PHONE}</a> · <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a> · <a href={BOOK_HREF} className="underline">Schedule a time</a> · <Link href="/claude/schedule" className="underline">Request a consultation</Link> · <Link href="/privacy" className="underline">Privacy</Link>
           </p>
           <p className="md:text-right">
             Independent consultant. Not affiliated with or endorsed by Anthropic or Microsoft.<br />
@@ -47,13 +48,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
           </p>
         </div>
       </div>
-      {/* Always-visible call button on phones, floating top right under the header */}
-      <a
-        href={TEL}
-        className="md:hidden fixed top-[11.75rem] sm:top-[8.25rem] right-4 z-40 motion-safe:animate-call-pulse inline-flex items-center gap-2 rounded-full border border-black bg-[#d47c2f] text-white text-sm font-semibold px-4 py-2.5 shadow-lg"
-      >
-        <Phone size={16} aria-hidden="true" /> Call {PHONE}
-      </a>
+      <CallButton />
     </div>
   )
 }

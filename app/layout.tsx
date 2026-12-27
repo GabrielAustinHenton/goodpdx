@@ -5,6 +5,7 @@ import "./globals.css";
 import { ClerkProvider } from '@clerk/nextjs'
 import Header from "./components/Header";
 import Logo from "./components/Logo";
+import { BOOK_HREF } from './claude/content'
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -62,7 +63,7 @@ export default function RootLayout({
                 <ul className="space-y-2.5 text-sm text-green-400">
                   <li><Link href="/claude" className="hover:text-white transition-colors">Business Automation</Link></li>
                   <li><Link href="/claude/packages" className="hover:text-white transition-colors">Packages &amp; Prices</Link></li>
-                  <li><Link href="/claude/schedule" className="hover:text-white transition-colors">Free Consultation</Link></li>
+                  <li><a href={BOOK_HREF} className="hover:text-white transition-colors">Free Consultation</a></li>
                 </ul>
               </div>
             </div>

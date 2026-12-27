@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PHONE, TEL } from '../content'
+import { BOOK_HREF, PHONE, TEL } from '../content'
 import { SERVICES } from '../services'
-import { AREA_TEXT, JsonLd, pageMeta, serviceData } from '../seo'
+import { IN_PERSON_TEXT, JsonLd, pageMeta, serviceData } from '../seo'
 import { band, wrap, h1, h2, Btn, Pin } from '../ui'
 
 type Props = { params: Promise<{ service: string }> }
@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: Props) {
           <h1 className={`${h1} max-w-[20ch]`}>{s.h1}</h1>
           <p className="text-lg text-gray-600 mb-7 max-w-[68ch]">{s.intro}</p>
           <div className="flex flex-wrap gap-3">
-            <Btn href="/claude/schedule">Get a free visit</Btn>
+            <Btn href={BOOK_HREF}>Get a free consultation</Btn>
             <Btn href={TEL} alt>Call {PHONE}</Btn>
           </div>
         </div>
@@ -84,12 +84,12 @@ export default async function ServicePage({ params }: Props) {
         <div className={`${wrap} flex flex-col sm:flex-row gap-6 items-start`}>
           <Pin />
           <div>
-            <h2 className={h2}>I come to you, anywhere in the Portland area.</h2>
+            <h2 className={h2}>Meet online, or I&apos;ll come to you in Oregon.</h2>
             <p className="text-lg text-green-50/90 mb-6 max-w-[68ch]">
-              That includes {AREA_TEXT}. The first visit takes 30 minutes and is free. You get a written recommendation and price within 24 hours. A phone or video call works too.
+              If you&apos;re in Oregon, I can come to you, including in Portland, {IN_PERSON_TEXT}. In Vancouver, WA, we meet online. The first consultation takes 30 minutes and is free either way. You get a written recommendation and price within 24 hours.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Btn href="/claude/schedule">Pick a time</Btn>
+              <Btn href={BOOK_HREF}>Pick a time</Btn>
               <Btn href="/claude/packages" alt dark>See packages and prices</Btn>
             </div>
           </div>

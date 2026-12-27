@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { PACKAGES, ADDONS } from '../content'
+import { BOOK_HREF, PACKAGES, ADDONS } from '../content'
 import { pageMeta } from '../seo'
 import { band, wrap, h1, h2, Btn } from '../ui'
 
@@ -16,7 +16,7 @@ export default function Packages() {
         <div className={wrap}>
           <h1 className={h1}>Packages and prices</h1>
           <p className="text-lg text-gray-600 max-w-[68ch]">
-            Packages for businesses from 1 to 300 employees. Every one starts with a free consultation at your place of business. You pay once to build your automations, then a monthly fee so they keep working as your business, Claude and Microsoft 365 change.
+            Packages for businesses from 1 to 300 employees. Every one starts with a free consultation, online or at your place of business in Oregon. You pay once to build your automations, then a monthly fee so they keep working as your business, Claude and Microsoft 365 change.
           </p>
           <div className="grid md:grid-cols-3 gap-5 mt-8">
             {PACKAGES.map((p) => (
@@ -47,7 +47,7 @@ export default function Packages() {
                   ))}
                 </ul>
                 <div className="mt-auto">
-                  <Btn href={`/claude/schedule?package=${encodeURIComponent(p.name)}`} alt={!p.featured}>Talk about {p.name}</Btn>
+                  <Btn href={BOOK_HREF} alt={!p.featured}>Talk about {p.name}</Btn>
                 </div>
               </article>
             ))}
@@ -68,7 +68,7 @@ export default function Packages() {
               <li>Turning on new Claude workflows, connectors and Microsoft features as they ship</li>
               <li>Updating your custom skills when prices, services or staff change</li>
               <li>Call or text support with a reply within 1 business day</li>
-              <li>A monthly check-in, on site or by phone</li>
+              <li>A monthly check-in, online, by phone or on site in Oregon</li>
             </ul>
             <p className="mt-5 text-sm text-gray-600 max-w-[60ch]">
               The monthly fee covers automation, not help desk. If you need more than about an hour a month of desktop support (laptops, printers, Wi-Fi), I&apos;ll connect you with a trusted managed IT provider (MSP) and work alongside them.
@@ -84,7 +84,7 @@ export default function Packages() {
                 </div>
               ))}
             </dl>
-            <div className="mt-8"><Btn href="/claude/schedule">Schedule a free consultation</Btn></div>
+            <div className="mt-8"><Btn href={BOOK_HREF}>Schedule a free consultation</Btn></div>
           </div>
         </div>
       </section>

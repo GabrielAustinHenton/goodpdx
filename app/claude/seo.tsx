@@ -10,10 +10,10 @@ export const AREAS = ['Portland', 'Vancouver', 'Beaverton', 'Hillsboro', 'Tigard
 // Every area is in Oregon except these.
 const AREA_STATE: Record<string, string> = { Vancouver: 'Washington' }
 
-// Areas after Portland, as shown in page text, e.g. "Vancouver, WA, Beaverton ... and Gresham".
-const label = (name: string) => (AREA_STATE[name] ? `${name}, WA` : name)
-const others = AREAS.slice(1).map(label)
-export const AREA_TEXT = `${others.slice(0, -1).join(', ')} and ${others.at(-1)}`
+// In-person meetings are in Oregon only. Everywhere else, including Vancouver, WA, is online.
+// Oregon areas after Portland, as shown in page text, e.g. "Beaverton, Hillsboro ... and Gresham".
+const others = AREAS.slice(1).filter((name) => !AREA_STATE[name])
+export const IN_PERSON_TEXT = `${others.slice(0, -1).join(', ')} and ${others.at(-1)}`
 
 // Title, description, canonical link and share card for one page. Next.js replaces
 // openGraph whole instead of merging it, so every page needs the full set.
@@ -44,7 +44,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   )
 }
 
-// No street address: clients are visited at their own business. Do not add ratings or
+// No street address: meetings are online or, in Oregon, at the client's business. Do not add ratings or
 // reviews here unless they are real and shown on the page.
 export const businessData = {
   '@type': 'ProfessionalService',

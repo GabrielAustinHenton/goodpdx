@@ -4,8 +4,8 @@ import { band, wrap, h1, Btn, Pin } from '../ui'
 
 export const metadata = pageMeta({
   path: '/claude/schedule',
-  title: 'Book a Free AI & Automation Visit in Portland',
-  description: `Book a free 30-minute visit at your Portland-area business to see what AI and automation can take off your plate. Or call ${PHONE}.`,
+  title: 'Book a Free AI & Automation Consultation in Portland',
+  description: `Book a free 30-minute consultation, online or at your business in Oregon, to see what AI and automation can take off your plate. Or call ${PHONE}.`,
 })
 
 const BUSINESS_TYPES = ['Plumbing, HVAC or trades', 'Construction or manufacturing', 'Professional services (legal, accounting, insurance)', 'Dental or health office', 'Salon, barber or spa', 'Restaurant or cafe', 'Retail or online shop', 'Real estate', 'Nonprofit', 'Other']
@@ -26,7 +26,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
         <div>
           <h1 className={h1}>Schedule a time with me</h1>
           <p className="text-lg text-gray-600 mb-6">
-            Your first consultation is free and I&apos;ll come to your place of business anywhere in the Portland area. It takes 30 minutes.
+            Your first consultation is free and takes 30 minutes. We can meet online, or I can come to your place of business if you&apos;re in Oregon.
           </p>
           <div className="flex gap-5 items-start rounded-2xl bg-[#e8ede6] p-6 mb-8">
             <Pin />
@@ -38,9 +38,9 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               <Btn href={TEL} alt>Call {PHONE}</Btn>
             </div>
           </div>
-          <h2 className="font-bold text-lg mb-2">What happens at the visit</h2>
+          <h2 className="font-bold text-lg mb-2">What happens when we meet</h2>
           <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
-            <li>I watch how your day runs and where the paperwork piles up</li>
+            <li>We look at how your day runs and where the paperwork piles up</li>
             <li>I show you an automation running on a task like yours</li>
             <li>You get a written recommendation and price within 24 hours</li>
             <li>No pressure and no obligation</li>
@@ -51,7 +51,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
           {BOOKING_URL && (
             <>
               <h2 className="text-2xl font-bold mb-1">Pick a time</h2>
-              <p className="text-gray-600 mb-4">Open times are {BOOKING_HOURS}, Pacific Time. Choose in person or by phone when you book.</p>
+              <p className="text-gray-600 mb-4">Open times are {BOOKING_HOURS}, Pacific Time. When you book, tell me if you&apos;d like to meet online, by phone or in person. In-person meetings are in Oregon only.</p>
               <iframe
                 src={`${BOOKING_URL}?hide_gdpr_banner=1&primary_color=1d4a2f`}
                 title="Pick a time for your free consultation"
@@ -63,7 +63,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
             </>
           )}
           <form method="POST" action="/claude/request" className="grid gap-4 rounded-2xl border border-gray-200 p-6 bg-[#f8f7f4]">
-            <h2 className="text-2xl font-bold">Request a visit</h2>
+            <h2 className="text-2xl font-bold">Request a consultation</h2>
             {failed && (
               <p role="alert" className="rounded-xl bg-red-50 border border-red-200 text-red-800 p-3">
                 Sorry, your request didn&apos;t go through. Please call or text <a href={TEL} className="font-bold underline">{PHONE}</a>, or email <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.
@@ -81,7 +81,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
               <label className={label}>Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={50} className={input} /></label>
               <label className={label}>Email<input name="email" type="email" autoComplete="email" maxLength={200} className={input} /></label>
             </div>
-            <label className={label}>Business address or neighborhood<input name="address" autoComplete="street-address" required maxLength={300} className={input} /></label>
+            <label className={label}>Business address or neighborhood, if we&apos;re meeting in person in Oregon<input name="address" autoComplete="street-address" maxLength={300} className={input} /></label>
             <div className="grid sm:grid-cols-2 gap-4">
               <label className={label}>Type of business
                 <select name="type" className={input}>{BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
@@ -108,9 +108,9 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
             <div className="grid sm:grid-cols-2 gap-4">
               <label className={label}>Where should we meet?
                 <select name="where" className={input}>
-                  <option>At my business</option>
+                  <option>Online video call</option>
+                  <option>At my business (Oregon only)</option>
                   <option>Phone call</option>
-                  <option>Video call</option>
                 </select>
               </label>
               <label className={label}>Best days and times<input name="times" placeholder="e.g. weekday mornings" maxLength={200} className={input} /></label>

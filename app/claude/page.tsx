@@ -1,15 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Bot, Workflow, Mail, Cloud, MapPin, ShieldCheck, FileCheck2, CalendarCheck, Handshake } from 'lucide-react'
-import { PHONE, TEL, INDUSTRIES } from './content'
+import { BOOK_HREF, PHONE, TEL, INDUSTRIES } from './content'
 import { SERVICES } from './services'
-import { AREA_TEXT, JsonLd, businessData, pageMeta } from './seo'
+import { IN_PERSON_TEXT, JsonLd, businessData, pageMeta } from './seo'
 import { band, wrap, h1, h2, Btn, Pin } from './ui'
 
 export const metadata = pageMeta({
   path: '/claude',
   title: 'AI Help & Business Automation in Portland, OR',
-  description: `Local AI help and business automation for Portland companies with 1 to 300 employees, using Claude and Microsoft 365. Free on-site visit. Call ${PHONE}.`,
+  description: `Local AI help and business automation for Portland companies with 1 to 300 employees, using Claude and Microsoft 365. Free consultation, online or in person in Oregon. Call ${PHONE}.`,
 })
 
 const tools = [
@@ -51,17 +51,17 @@ const sizes = [
 ]
 
 const why = [
-  { icon: MapPin, title: 'Local and in person', text: 'I come to your business, sit with your team, and see how the work really gets done before I build anything.' },
+  { icon: MapPin, title: 'Local, online or in person', text: 'We can meet online, or I can come to your business if you’re in Oregon. Either way, I see how the work really gets done before I build anything.' },
   { icon: FileCheck2, title: 'You own everything', text: 'Flows, skills and settings live in your own Microsoft 365 and Claude accounts, documented in plain English.' },
   { icon: ShieldCheck, title: 'You stay in control', text: 'Anything that sends, posts or pays waits for a person to approve it. Access matches what each person already has.' },
   { icon: CalendarCheck, title: 'Month to month', text: 'No long contract. Cancel with 30 days’ notice and keep everything that was built.' },
 ]
 
 const steps = [
-  ['Free visit', 'I come to your business and find the tasks that eat your team’s hours.'],
+  ['Free consultation', 'We meet online, or at your business if you’re in Oregon, and find the tasks that eat your team’s hours.'],
   ['Automation plan', 'Within 24 hours you get a written plan: what to automate first, what it costs, and what it saves.'],
   ['Build and connect', 'I set up Claude, Microsoft 365, Power Automate and Azure pieces, and link the apps you already pay for.'],
-  ['Train your team', 'Hands-on training on site, plus a one-page cheat sheet for every automation.'],
+  ['Train your team', 'Hands-on training online, or on site in Oregon, plus a one-page cheat sheet for every automation.'],
   ['Keep it running', 'Every month I fix what breaks, tune what’s slow and add the next automation.'],
 ]
 
@@ -73,7 +73,7 @@ const faqs: [string, React.ReactNode][] = [
   ['Do I need to be good with computers?', 'No. I do the setup and train you and your staff in plain language. If something breaks, you call me.'],
   ['What does the software itself cost?', <>You pay Anthropic and Microsoft directly for your Claude and Microsoft 365 plans, and I&apos;ll recommend the right ones. Many Power Automate flows are included with Microsoft 365 business plans. <a href="https://claude.com/pricing" className="underline">See Claude prices</a>.</>],
   ['Is my business data used to train the AI?', 'On Claude’s Team and Enterprise plans, Anthropic doesn’t use your data for training by default.'],
-  ['Where do you work?', `Portland and the surrounding area, including ${AREA_TEXT}. I come to you for the first consultation and for on-site training.`],
+  ['Where do you work?', `If you’re in Oregon, I can come to you, including in Portland, ${IN_PERSON_TEXT}. In Vancouver, WA, we meet online. Online works for Oregon businesses too, for the first consultation and for training.`],
 ]
 
 export default function ClaudeHome() {
@@ -89,10 +89,10 @@ export default function ClaudeHome() {
               I automate the repetitive work in Portland businesses with Claude, Microsoft 365, Power Automate and Azure. Invoices, approvals, intake, reports and handoffs run on their own, and your team gets its hours back.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Btn href="/claude/schedule">Get a free automation visit</Btn>
+              <Btn href={BOOK_HREF}>Get a free consultation</Btn>
               <Btn href={TEL} alt>Call {PHONE}</Btn>
             </div>
-            <p className="mt-5 text-sm text-gray-600">I&apos;ll come to your place of business for the first consultation, anywhere in the Portland area.</p>
+            <p className="mt-5 text-sm text-gray-600">We can meet online, or I can come to your place of business if you&apos;re in Oregon.</p>
           </div>
           <Image
             src="/claude/street.svg"
@@ -110,7 +110,7 @@ export default function ClaudeHome() {
           {[
             ['1 to 300', 'employees'],
             ['4 platforms', 'Claude · M365 · Power Automate · Azure'],
-            ['Free', 'on-site consultation'],
+            ['Free', 'consultation, online or in person in Oregon'],
             ['50% off', 'setup for the first 50 clients'],
           ].map(([big, small]) => (
             <div key={big}>
@@ -160,7 +160,7 @@ export default function ClaudeHome() {
       <section className={`${band} bg-[#f8f7f4]`} id="examples">
         <div className={wrap}>
           <h2 className={h2}>What gets automated</h2>
-          <p className="text-gray-700 max-w-[68ch] mb-8">A few of the jobs I take off people&apos;s desks. Your visit turns up the ones that matter most for you.</p>
+          <p className="text-gray-700 max-w-[68ch] mb-8">A few of the jobs I take off people&apos;s desks. Your consultation turns up the ones that matter most for you.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {examples.map(([title, text]) => (
               <div key={title} className="rounded-2xl bg-white border border-gray-200 p-6">
@@ -176,12 +176,12 @@ export default function ClaudeHome() {
         <div className={`${wrap} flex flex-col sm:flex-row gap-6 items-start`}>
           <Pin />
           <div>
-            <h2 className={h2}>I come to you.</h2>
+            <h2 className={h2}>Meet online, or I&apos;ll come to you in Oregon.</h2>
             <p className="text-lg text-green-50/90 mb-6 max-w-[68ch]">
-              Your first consultation happens at your shop, office or job site, at no cost. I&apos;ll watch how work moves through your business, show you an automation running on a task like yours, and tell you honestly what&apos;s worth automating and what isn&apos;t. Prefer a call or video? That works too.
+              Your first consultation is free. We can meet online, or at your shop, office or job site if you&apos;re in Oregon. I&apos;ll look at how work moves through your business, show you an automation running on a task like yours, and tell you honestly what&apos;s worth automating and what isn&apos;t. Prefer a phone call? That works too.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Btn href="/claude/schedule">Pick a time</Btn>
+              <Btn href={BOOK_HREF}>Pick a time</Btn>
               <Btn href={TEL} alt dark>Call or text {PHONE}</Btn>
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function ClaudeHome() {
             <h2 className={h2}>Launch offer: half off setup for the first 50 businesses.</h2>
             <p className="text-green-100/90">My first 50 clients pay half the setup fee: Starter setup is $375 instead of $750.</p>
           </div>
-          <div className="shrink-0"><Btn href="/claude/schedule">Claim a launch spot</Btn></div>
+          <div className="shrink-0"><Btn href={BOOK_HREF}>Claim a launch spot</Btn></div>
         </div>
       </section>
     </>

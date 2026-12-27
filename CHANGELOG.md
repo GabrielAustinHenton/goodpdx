@@ -21,6 +21,9 @@ A running record of features, content, and fixes shipped to goodpdx.com.
 - Footer: Good PDX logo/tagline block has white border; link columns reordered (columns left + Good PDX box right on desktop, columns top + Good PDX box bottom on mobile); column spacing increased
 - `/claude` business automation site: Overview, Packages, Schedule a time and Thanks pages, plus a `/claude/request` form handler that emails visit requests through Resend (`RESEND_API_KEY`)
 - Four `/claude` service pages (AI help, business automation, Power Automate and Microsoft 365, Claude setup), written in `app/claude/services.ts` and added to the sitemap automatically
+- `/claude/quiz` paperwork quiz: 8 questions, a score out of 100 and a first task. Emails the lead to Gabriel and a copy to the person through Resend. `QUIZ_MAILING_ADDRESS` (Vercel only) turns on the booking invitation in that email. Not linked from other pages yet
+- Booking buttons and links go straight to Calendly (`BOOK_HREF` in `app/claude/content.ts`); `/claude/schedule` keeps the embedded calendar and request form
+- `/claude` pages now offer consultations online, or in person in Oregon
 - `/claude` search setup: Portland titles and descriptions, canonical links, share image, and local business structured data
 - Header: "Automate: Get help with Claude and M365 now!" link beside the logo, and a full-width amber banner on phones
 - Rose logo in the header and footer (`app/components/Logo.tsx`), and as the browser and Apple touch icons in place of the default Vercel triangle
