@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Bot, Workflow, Mail, Cloud, MapPin, ShieldCheck, FileCheck2, CalendarCheck, Handshake } from 'lucide-react'
 import { BOOK_HREF, PHONE, TEL, INDUSTRIES } from './content'
 import { SERVICES } from './services'
+import { QUESTIONS } from './questions/questions'
 import { IN_PERSON_TEXT, JsonLd, businessData, pageMeta } from './seo'
 import { band, wrap, h1, h2, Btn, Pin } from './ui'
 
@@ -269,6 +270,12 @@ export default function ClaudeHome() {
               <p className="mt-2 text-gray-700">{a}</p>
             </details>
           ))}
+          <h3 className="text-xl font-bold mt-10 mb-3">Longer answers</h3>
+          <ul className="space-y-3">
+            {QUESTIONS.map((q) => (
+              <li key={q.slug}><Link href={`/claude/questions/${q.slug}`} className="text-[#1d4a2f] font-medium underline underline-offset-2">{q.question}</Link></li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -7,7 +7,8 @@ import { BOOK_HREF } from './content'
 const links = [
   { href: '/claude', label: 'Overview' },
   { href: '/claude/packages', label: 'Packages' },
-  { href: BOOK_HREF, label: 'Schedule a time' },
+  { href: '/claude/questions', label: 'Questions' },
+  { href: BOOK_HREF, label: 'Schedule', more: ' a time' },
 ]
 
 export default function NavLinks() {
@@ -23,7 +24,7 @@ export default function NavLinks() {
             aria-current={current ? 'page' : undefined}
             className={`py-2 hover:text-[#1d4a2f] ${current ? 'text-[#1d4a2f] font-semibold' : 'text-gray-700'}`}
           >
-            {l.label}
+            {l.label}{l.more && <span className="hidden sm:inline">{l.more}</span>}
           </Link>
         )
       })}

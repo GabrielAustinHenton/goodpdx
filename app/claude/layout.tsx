@@ -35,6 +35,7 @@ export default function ClaudeLayout({ children }: { children: React.ReactNode }
             {SERVICES.map((s) => (
               <li key={s.slug}><Link href={`/claude/${s.slug}`} className="underline">{s.name}</Link></li>
             ))}
+            <li><Link href="/claude/questions" className="underline">Questions answered</Link></li>
           </ul>
         </nav>
         <div className="max-w-6xl mx-auto px-5 py-8 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-gray-600">

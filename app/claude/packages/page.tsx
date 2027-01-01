@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { BOOK_HREF, PACKAGES, ADDONS } from '../content'
 import { pageMeta } from '../seo'
@@ -53,7 +54,7 @@ export default function Packages() {
             ))}
           </div>
           <p className="mt-6 text-sm text-gray-600 max-w-[80ch]">
-            Launch offer: the first 50 clients get 50% off setup. Over 300 people, or a bigger project in mind? Ask for a custom quote. Claude and Microsoft 365 subscriptions are paid directly to Anthropic and Microsoft and are separate from these fees. Month to month, cancel with 30 days&apos; notice.
+            Launch offer: the first 50 clients get 50% off setup. Over 300 people, or a bigger project in mind? Ask for a custom quote. Claude and Microsoft 365 subscriptions are paid directly to Anthropic and Microsoft and are separate from these fees. Month to month, cancel with 30 days&apos; notice. <Link href="/claude/questions/claude-setup-cost" className="underline">See first-year cost examples</Link>.
           </p>
         </div>
       </section>

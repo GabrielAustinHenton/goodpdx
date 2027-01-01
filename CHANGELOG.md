@@ -25,6 +25,7 @@ A running record of features, content, and fixes shipped to goodpdx.com.
 - Booking buttons and links go straight to Calendly (`BOOK_HREF` in `app/claude/content.ts`); `/claude/schedule` keeps the embedded calendar and request form
 - `/claude` pages now offer consultations online, or in person in Oregon
 - `/claude` search setup: Portland titles and descriptions, canonical links, share image, and local business structured data
+- `/claude/questions`: five answer pages for questions owners ask AI tools and Google (who can set up Claude, cost, safety, doing it yourself, choosing a tool), written in `app/claude/questions/questions.tsx` and added to the sitemap automatically
 - Header: "Automate: Get help with Claude and M365 now!" link beside the logo, and a full-width amber banner on phones
 - Rose logo in the header and footer (`app/components/Logo.tsx`), and as the browser and Apple touch icons in place of the default Vercel triangle
 
