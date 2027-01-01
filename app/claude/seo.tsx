@@ -94,3 +94,31 @@ export function serviceData(service: { slug: string; name: string; description: 
     ],
   }
 }
+
+// Structured data for an answer page under /claude/questions.
+export function questionData(q: { slug: string; question: string; description: string; checked: string }) {
+  const url = `${SITE}/claude/questions/${q.slug}`
+  const org = { '@type': 'ProfessionalService', '@id': BUSINESS_ID, name: 'Good PDX', url: `${SITE}/claude` }
+  return {
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: q.question,
+        description: q.description,
+        mainEntityOfPage: url,
+        image: SHARE_IMAGE,
+        dateModified: q.checked,
+        author: org,
+        publisher: org,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Automation for local businesses', item: `${SITE}/claude` },
+          { '@type': 'ListItem', position: 2, name: 'Questions', item: `${SITE}/claude/questions` },
+          { '@type': 'ListItem', position: 3, name: q.question, item: url },
+        ],
+      },
+    ],
+  }
+}

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BOOK_HREF, PHONE, TEL } from '../content'
 import { SERVICES } from '../services'
+import { QUESTIONS } from '../questions/questions'
 import { IN_PERSON_TEXT, JsonLd, pageMeta, serviceData } from '../seo'
 import { band, wrap, h1, h2, Btn, Pin } from '../ui'
 
@@ -28,6 +29,7 @@ export default async function ServicePage({ params }: Props) {
   const s = await find(params)
   if (!s) notFound()
   const others = SERVICES.filter((o) => o.slug !== s.slug)
+  const questions = QUESTIONS.filter((q) => q.services.includes(s.slug))
 
   return (
     <>
@@ -106,6 +108,16 @@ export default async function ServicePage({ params }: Props) {
                 <p className="mt-1 text-gray-700">{a}</p>
               </div>
             ))}
+            {questions.length > 0 && (
+              <div className="border-t border-gray-300 py-4">
+                <h3 className="font-semibold mb-2">Longer answers</h3>
+                <ul className="space-y-2">
+                  {questions.map((q) => (
+                    <li key={q.slug}><Link href={`/claude/questions/${q.slug}`} className="text-[#1d4a2f] underline">{q.question}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div>
             <h2 className="text-2xl font-bold tracking-tight mb-4">Other ways I can help</h2>

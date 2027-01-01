@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { SERVICES } from './claude/services'
+import { QUESTIONS } from './claude/questions/questions'
 
 const BASE = 'https://www.goodpdx.com'
 
-// Public pages. Add new ones here. Service pages under /claude are added on their own.
+// Public pages. Add new ones here. Service and question pages under /claude are added on their own.
 const PATHS = [
   '',
   '/airport',
@@ -15,6 +16,8 @@ const PATHS = [
   '/claude/packages',
   '/claude/schedule',
   ...SERVICES.map((s) => `/claude/${s.slug}`),
+  '/claude/questions',
+  ...QUESTIONS.map((q) => `/claude/questions/${q.slug}`),
   '/coffee',
   '/development',
   '/directory',
